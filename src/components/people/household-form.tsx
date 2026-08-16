@@ -36,7 +36,7 @@ export const HouseholdForm = ({ personId }: { personId: string }) => {
       </Label>
       <Label>
         {t("people.relationship")}
-        <select className="mt-1 h-11 w-full rounded-md border px-2" name="relationship">
+        <select className="mt-1 native-select" name="relationship">
           <option value="head">{t("relationships.head")}</option>
           <option value="spouse">{t("relationships.spouse")}</option>
           <option value="child">{t("relationships.child")}</option>

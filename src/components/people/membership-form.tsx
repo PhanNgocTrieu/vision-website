@@ -40,7 +40,7 @@ export const MembershipForm = ({
       <p className="font-medium">{t("people.addMembership")}</p>
       <Label>
         {t("people.orgUnit")}
-        <select className="mt-1 h-11 w-full rounded-md border px-2" name="orgUnitId" required>
+        <select className="mt-1 native-select" name="orgUnitId" required>
           {orgUnits.map((unit) => (
             <option key={unit.id} value={unit.id}>
               {unit.name}
@@ -51,7 +51,7 @@ export const MembershipForm = ({
       <div className="grid gap-3 sm:grid-cols-2">
         <Label>
           {t("people.orgRole")}
-          <select className="mt-1 h-11 w-full rounded-md border px-2" name="orgRole">
+          <select className="mt-1 native-select" name="orgRole">
             <option value="member">{t("orgRoles.member")}</option>
             <option value="leader">{t("orgRoles.leader")}</option>
             <option value="intern">{t("orgRoles.intern")}</option>
@@ -60,7 +60,7 @@ export const MembershipForm = ({
         </Label>
         <Label>
           {t("people.membershipStatus")}
-          <select className="mt-1 h-11 w-full rounded-md border px-2" name="status">
+          <select className="mt-1 native-select" name="status">
             <option value="active">{t("membershipStatuses.active")}</option>
             <option value="intern">{t("membershipStatuses.intern")}</option>
             <option value="paused">{t("membershipStatuses.paused")}</option>

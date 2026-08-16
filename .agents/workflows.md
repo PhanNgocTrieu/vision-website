@@ -8,15 +8,15 @@ Skill routing and session load order live in [SKILLS.md](./SKILLS.md).
 
 ## Current phase
 
-**Phase 0 — Foundation** (in progress — app scaffolded; Clerk Marketplace keys and Vercel preview still needed)
+**Phase 5 — Growth, reports, PWA** (code complete)
 
-**Phase 1 — People, journey, org** (code complete; blocked on Clerk keys for the live login path)
+Phases 2–4 are implemented. Phase 0 Clerk Marketplace keys and a Vercel preview are still needed on a new machine for the live login path.
 
-Install / OS steps: [phases/phase-0.md](./phases/phase-0.md), [phases/phase-1.md](./phases/phase-1.md).
+Install / OS steps: [phases/phase-0.md](./phases/phase-0.md) through [phases/phase-5.md](./phases/phase-5.md).
 
 Next actions:
 
-1. `npm i -g vercel && vercel login && vercel link`
-2. `vercel integration add clerk` (Neon project `vision-church` already exists)
-3. `vercel env pull .env.local --yes`
-4. Preview deploy and verify language switch + sign-in + people CRUD
+1. `npm run db:push && npm run db:seed` (after `.env.local` has `DATABASE_URL`)
+2. Add Vercel Blob (`BLOB_READ_WRITE_TOKEN`) for document uploads
+3. Preview deploy and walk the Phase 2–5 verify checklists
+4. Do **not** start Phase 6 (native) until this web app is used in church life

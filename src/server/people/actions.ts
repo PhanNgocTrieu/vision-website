@@ -9,6 +9,7 @@ import {
   people,
 } from "@/db/schema";
 import { getDb } from "@/lib/db";
+import { writeAudit } from "@/server/audit";
 import { hasPermission } from "@/server/rbac";
 import {
   ActionError,
@@ -167,6 +168,13 @@ export const softDeletePerson = async (personId: string) => {
     .where(
       and(eq(orgMemberships.personId, personId), isNull(orgMemberships.endedOn)),
     );
+
+  await writeAudit({
+    actorUserId: context.userId,
+    action: "soft_delete",
+    entityType: "person",
+    entityId: personId,
+  });
 
   revalidatePeople(personId);
 };

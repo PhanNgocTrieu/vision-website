@@ -175,10 +175,10 @@ Update the **Status** column as you go. Detail checklists are under each phase.
 |---|---|---|---|---|
 | 0 | Foundation (repo, design, auth, DB connection) | `[~]` in progress | — | Anything else |
 | 1 | People, journey, org units | `[~]` in progress | Phase 0 + database.md Phase 1 SQL | Directory, interns, dashboards |
-| 2 | Events, rooms, tasks | `[ ]` not started | Phase 1 | Calendar, serving teams |
-| 3 | Finance | `[ ]` not started | Phase 1 | Offerings, expenses, monthly report |
-| 4 | Documents, news, i18n polish, notifications | `[ ]` not started | Phase 1 | Tài liệu, tin tức, VI/EN/KO content |
-| 5 | Discipleship, missions, reports, PWA | `[ ]` not started | Phases 2–4 | Leadership pack, mobile-ready web |
+| 2 | Events, rooms, tasks | `[x]` done | Phase 1 | Calendar, serving teams |
+| 3 | Finance | `[x]` done | Phase 1 | Offerings, expenses, monthly report |
+| 4 | Documents, news, i18n polish, notifications | `[x]` done | Phase 1 | Tài liệu, tin tức, VI/EN/KO content |
+| 5 | Discipleship, missions, reports, PWA | `[x]` done | Phases 2–4 | Leadership pack, mobile-ready web |
 | 6 | Native mobile (optional later) | `[ ]` deferred | Phase 5 stable | Store apps |
 
 **Phase status values:** `not started` · `in progress` · `blocked` · `done`
@@ -312,13 +312,13 @@ Update the **Status** column as you go. Detail checklists are under each phase.
 
 ### Tracker — Phase 2
 
-- [ ] Phase 2 schema
-- [ ] Event CRUD + calendar UI
-- [ ] Registration + attendance
-- [ ] Resource booking + conflict warning
-- [ ] Tasks + assignees + checklist
-- [ ] My events / my tasks on dashboard
-- [ ] Tests for booking overlap and attendance counts
+- [x] Phase 2 schema
+- [x] Event CRUD + calendar UI
+- [x] Registration + attendance
+- [x] Resource booking + conflict warning
+- [x] Tasks + assignees + checklist
+- [x] My events / my tasks on dashboard
+- [x] Tests for booking overlap and attendance counts
 
 **Definition of done:** A leader can create Sunday service, book a room, assign âm thanh tasks, and mark attendance.
 
@@ -353,13 +353,13 @@ Update the **Status** column as you go. Detail checklists are under each phase.
 
 ### Tracker — Phase 3
 
-- [ ] Phase 3 schema
-- [ ] Accounts / funds / categories seed
-- [ ] Transaction create / list / soft delete
-- [ ] Permission `finance.read` / `finance.write`
-- [ ] Monthly report chart
-- [ ] Excel export
-- [ ] Tests for SUM by direction (no double-count)
+- [x] Phase 3 schema
+- [x] Accounts / funds / categories seed
+- [x] Transaction create / list / soft delete
+- [x] Permission `finance.read` / `finance.write`
+- [x] Monthly report chart
+- [x] Excel export
+- [x] Tests for SUM by direction (no double-count)
 
 **Definition of done:** Treasurer posts an offering and a rent expense; pastor sees this month’s net by fund; a member cannot open `/finance`.
 
@@ -380,15 +380,15 @@ Update the **Status** column as you go. Detail checklists are under each phase.
 
 ### Tracker — Phase 4
 
-- [ ] Phase 4 schema
-- [ ] Blob upload + document library
-- [ ] Visibility enforcement
-- [ ] Announcements (web)
-- [ ] Email notifications (basic)
-- [ ] SMS/Zalo provider decision documented
+- [x] Phase 4 schema
+- [x] Blob upload + document library
+- [x] Visibility enforcement
+- [x] Announcements (web)
+- [x] Email notifications (basic)
+- [x] SMS/Zalo provider decision documented
 - [ ] Upstash rate limit on send endpoints (if sending)
-- [ ] Translated announcement/event fields
-- [ ] Public news page
+- [x] Translated announcement/event fields
+- [x] Public news page
 
 **Definition of done:** A leader uploads a form, posts a Vietnamese announcement, and a member sees it. Public visitors only see `visibility = public`.
 
@@ -409,13 +409,13 @@ Update the **Status** column as you go. Detail checklists are under each phase.
 
 ### Tracker — Phase 5
 
-- [ ] Discipleship UI
-- [ ] Missions / outreach UI
-- [ ] Audit log viewer (admin)
-- [ ] Reports hub + Excel/PDF
-- [ ] PWA install
-- [ ] Accessibility pass on core flows
-- [ ] Phase 5 schema
+- [x] Discipleship UI
+- [x] Missions / outreach UI
+- [x] Audit log viewer (admin)
+- [x] Reports hub + Excel/PDF
+- [x] PWA install
+- [x] Accessibility pass on core flows
+- [x] Phase 5 schema
 
 **Definition of done:** Pastor can see “who is in Membership 101”, “seekers this month”, and export a board report. Phone users can install the web app.
 
@@ -475,6 +475,6 @@ Do not design every screen in Figma before Phase 0. Design **the screens for the
 | 2026-08-16 | One Postgres (Neon), people-centered model — see database.md |
 | 2026-08-16 | Next.js + Clerk + Drizzle + shadcn + next-intl + Blob |
 | 2026-08-16 | Mobile = responsive + PWA first; native after Phase 5 |
-| 2026-08-16 | Phase 0–1 implementation started on `feature/phase-0-1-foundation`; Neon project `vision-church` created |
+| 2026-08-16 | Phase 2–5 implemented on the working branch: events/tasks, finance, Blob+news, discipleship/missions/reports/PWA. SMS/Zalo deferred. Native still Phase 6. |
 
 When a decision changes, add a row here and update the relevant phase tracker.

@@ -15,7 +15,21 @@
     "people": "성도",
     "org": "부서",
     "events": "행사",
-    "tasks": "사역"
+    "tasks": "사역",
+    "resources": "장소 / 차량",
+    "finance": "재정",
+    "documents": "자료",
+    "news": "소식",
+    "discipleship": "제자훈련",
+    "missions": "선교",
+    "reports": "보고",
+    "audit": "감사 로그",
+    "groups": {
+      "overview": "홈",
+      "community": "공동체",
+      "operations": "사역",
+      "stewardship": "행정"
+    }
   },
   "public": {
     "heroTitle": "비전 교회에 오신 것을 환영합니다",
@@ -26,8 +40,12 @@
     "weekday": "주중 모임",
     "weekdayTimes": "수요일 19:30 (예정)",
     "ctaLogin": "로그인",
-    "ctaLearn": "더 알아보기",
-    "placeholderNote": "예배 시간은 홍보팀에서 업데이트합니다."
+    "ctaLearn": "소식",
+    "placeholderNote": "예배 시간은 홍보팀에서 업데이트합니다.",
+    "visitEyebrow": "방문",
+    "visitTitle": "함께 예배하러 오세요",
+    "visitBody": "성도, 손님, 믿음을 알아가는 모든 분을 환영합니다.",
+    "footerNote": "비전 교회 — 예배하고, 사랑하고, 섬깁니다."
   },
   "auth": {
     "signInTitle": "로그인",
@@ -48,8 +66,12 @@
     "tasks": "사역",
     "emptyHint": "숫자는 실시간 조회입니다. 기록이 없으면 0입니다.",
     "myProfile": "내 프로필",
+    "myEvents": "내 행사",
+    "myTasks": "내 사역",
     "noPersonLinked": "이 로그인은 아직 성도 기록과 연결되어 있지 않습니다.",
-    "noAccess": "이 항목을 볼 권한이 없습니다"
+    "noAccess": "이 항목을 볼 권한이 없습니다",
+    "emptyEvents": "다가오는 행사가 없습니다.",
+    "emptyTasks": "배정된 사역이 없습니다."
   },
   "people": {
     "title": "성도",
@@ -169,5 +191,163 @@
   },
   "empty": {
     "back": "돌아가기"
+  },
+  "events": {
+    "title": "행사",
+    "new": "행사 만들기",
+    "empty": "이번 달 행사가 없습니다.",
+    "name": "이름",
+    "description": "설명",
+    "startsAt": "시작",
+    "endsAt": "종료",
+    "location": "장소",
+    "status": "상태",
+    "orgUnit": "담당 부서",
+    "register": "참가 신청",
+    "attendance": "출석",
+    "registrations": "신청 명단",
+    "bookResource": "장소 / 차량 / 장비 예약",
+    "bookingConflict": "이 시간은 이미 예약되어 있습니다.",
+    "bookings": "예약",
+    "prev": "이전",
+    "next": "다음",
+    "mon": "월",
+    "tue": "화",
+    "wed": "수",
+    "thu": "목",
+    "fri": "금",
+    "sat": "토",
+    "sun": "일"
+  },
+  "eventStatuses": {
+    "draft": "초안",
+    "published": "공개",
+    "cancelled": "취소",
+    "done": "완료"
+  },
+  "registrationStatuses": {
+    "registered": "신청",
+    "waitlist": "대기",
+    "attended": "출석",
+    "no_show": "결석"
+  },
+  "resources": {
+    "title": "장소, 차량, 장비",
+    "new": "자원 추가",
+    "empty": "아직 장소나 차량이 없습니다.",
+    "name": "이름",
+    "type": "유형",
+    "capacity": "정원"
+  },
+  "resourceTypes": {
+    "room": "장소",
+    "vehicle": "차량",
+    "equipment": "장비"
+  },
+  "tasks": {
+    "title": "사역",
+    "new": "사역 배정",
+    "empty": "아직 사역이 없습니다.",
+    "titleField": "제목",
+    "description": "설명",
+    "dueOn": "마감",
+    "assignees": "담당자",
+    "checklist": "체크리스트",
+    "all": "전체",
+    "mine": "내 사역",
+    "overdue": "기한 초과"
+  },
+  "taskStatuses": {
+    "open": "열림",
+    "in_progress": "진행 중",
+    "done": "완료",
+    "cancelled": "취소"
+  },
+  "finance": {
+    "title": "재정",
+    "new": "거래 기록",
+    "empty": "아직 거래가 없습니다.",
+    "direction": "수입 / 지출",
+    "in": "수입",
+    "out": "지출",
+    "amount": "금액",
+    "account": "계좌",
+    "fund": "기금",
+    "category": "항목",
+    "donor": "헌금자",
+    "method": "방법",
+    "cash": "현금",
+    "bank": "이체",
+    "online": "온라인",
+    "reference": "참조",
+    "net": "순액",
+    "excel": "엑셀 내보내기",
+    "reports": "월간 보고"
+  },
+  "documents": {
+    "title": "자료",
+    "upload": "업로드",
+    "empty": "아직 자료가 없습니다.",
+    "type": "유형",
+    "visibility": "공개 범위",
+    "public": "공개 자료"
+  },
+  "visibility": {
+    "public": "공개",
+    "members": "성도",
+    "leaders": "리더"
+  },
+  "news": {
+    "title": "소식",
+    "manage": "공지",
+    "new": "공지 등록",
+    "empty": "아직 공지가 없습니다.",
+    "emptyPublic": "공개 소식이 없습니다.",
+    "body": "내용",
+    "publish": "바로 게시",
+    "titleEn": "제목 (EN)",
+    "bodyEn": "내용 (EN)",
+    "titleKo": "제목 (KO)",
+    "bodyKo": "내용 (KO)"
+  },
+  "discipleship": {
+    "title": "제자훈련",
+    "newTrack": "과정 만들기",
+    "empty": "아직 제자훈련 과정이 없습니다.",
+    "name": "과정 이름",
+    "description": "설명",
+    "session": "수업",
+    "sessions": "수업 목록",
+    "enroll": "등록",
+    "enrollments": "수강생",
+    "completed": "완료",
+    "active": "진행"
+  },
+  "missions": {
+    "title": "선교",
+    "new": "새 캠페인",
+    "empty": "아직 캠페인이 없습니다.",
+    "name": "이름",
+    "goal": "목표",
+    "addContact": "연락처 추가",
+    "contacts": "연락처",
+    "activities": "활동",
+    "contactAdded": "연락처가 추가되었습니다"
+  },
+  "reports": {
+    "title": "리더십 보고",
+    "pdf": "인쇄 / PDF",
+    "printHint": "브라우저 인쇄로 PDF를 저장하세요.",
+    "byStatus": "상태별 성도",
+    "byUnit": "부서별",
+    "interns": "인턴 종료일",
+    "attendance": "행사 출석",
+    "overdue": "기한 초과 사역",
+    "finance": "재정",
+    "tracks": "제자훈련 과정"
+  },
+  "audit": {
+    "title": "감사 로그",
+    "empty": "기록된 변경이 없습니다."
   }
 }

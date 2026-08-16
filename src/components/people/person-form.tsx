@@ -91,7 +91,7 @@ export const PersonForm = ({
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t("people.classification")}>
-          <select className="h-11 w-full rounded-md border px-2" {...form.register("classification")}>
+          <select className="native-select" {...form.register("classification")}>
             {classifications.map((value) => (
               <option key={value} value={value}>
                 {t(`classifications.${value}`)}
@@ -100,7 +100,7 @@ export const PersonForm = ({
           </select>
         </Field>
         <Field label={t("people.status")}>
-          <select className="h-11 w-full rounded-md border px-2" {...form.register("currentStatusId")}>
+          <select className="native-select" {...form.register("currentStatusId")}>
             <option value="">{t("people.all")}</option>
             {statuses.map((status) => (
               <option key={status.id} value={status.id}>
@@ -111,7 +111,7 @@ export const PersonForm = ({
         </Field>
       </div>
       <Field label={t("people.locale")}>
-        <select className="h-11 w-full rounded-md border px-2" {...form.register("preferredLocale")}>
+        <select className="native-select" {...form.register("preferredLocale")}>
           <option value="vi">Tiếng Việt</option>
           <option value="en">English</option>
           <option value="ko">한국어</option>

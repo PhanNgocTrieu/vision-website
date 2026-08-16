@@ -53,7 +53,7 @@ export const JourneyForm = ({
       </Label>
       <Label>
         {t("people.journeyType")}
-        <select className="mt-1 h-11 w-full rounded-md border px-2" name="entryType">
+        <select className="mt-1 native-select" name="entryType">
           {types.map((type) => (
             <option key={type} value={type}>
               {t(`journeyTypes.${type}`)}
@@ -71,7 +71,7 @@ export const JourneyForm = ({
       </Label>
       <Label>
         {t("people.orgUnit")}
-        <select className="mt-1 h-11 w-full rounded-md border px-2" name="orgUnitId">
+        <select className="mt-1 native-select" name="orgUnitId">
           <option value="">{t("org.none")}</option>
           {orgUnits.map((unit) => (
             <option key={unit.id} value={unit.id}>

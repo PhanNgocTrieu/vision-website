@@ -11,7 +11,12 @@ export default async function AppLayout({
   children: React.ReactNode;
 }) {
   const t = await getTranslations();
-  const context = isDatabaseConfigured() ? await getAccessContext() : null;
+  let context = null;
+  try {
+    context = isDatabaseConfigured() ? await getAccessContext() : null;
+  } catch (error) {
+    console.error("App layout could not load access context", error);
+  }
   const grants = context?.grants ?? [];
 
   return (
@@ -24,11 +29,21 @@ export default async function AppLayout({
           labelKey: "people",
           show: hasPermission(grants, "people.read") || Boolean(context?.ownPersonId),
         },
+        { href: "/org", labelKey: "org", show: hasPermission(grants, "org.read") },
+        { href: "/events", labelKey: "events", show: hasPermission(grants, "events.read") },
+        { href: "/resources", labelKey: "resources", show: hasPermission(grants, "resources.read") },
+        { href: "/tasks", labelKey: "tasks", show: hasPermission(grants, "tasks.read") },
+        { href: "/finance", labelKey: "finance", show: hasPermission(grants, "finance.read") },
+        { href: "/documents", labelKey: "documents", show: hasPermission(grants, "documents.read") },
+        { href: "/announcements", labelKey: "news", show: hasPermission(grants, "news.read") },
         {
-          href: "/org",
-          labelKey: "org",
-          show: hasPermission(grants, "org.read"),
+          href: "/discipleship",
+          labelKey: "discipleship",
+          show: hasPermission(grants, "discipleship.read"),
         },
+        { href: "/missions", labelKey: "missions", show: hasPermission(grants, "missions.read") },
+        { href: "/reports", labelKey: "reports", show: hasPermission(grants, "reports.read") },
+        { href: "/audit", labelKey: "audit", show: hasPermission(grants, "audit.read") },
       ]}
     >
       {children}

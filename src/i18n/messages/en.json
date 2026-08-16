@@ -15,7 +15,21 @@
     "people": "People",
     "org": "Organization",
     "events": "Events",
-    "tasks": "Tasks"
+    "tasks": "Tasks",
+    "resources": "Rooms / vehicles",
+    "finance": "Finance",
+    "documents": "Documents",
+    "news": "News",
+    "discipleship": "Discipleship",
+    "missions": "Missions",
+    "reports": "Reports",
+    "audit": "Audit",
+    "groups": {
+      "overview": "Home",
+      "community": "Community",
+      "operations": "Operations",
+      "stewardship": "Stewardship"
+    }
   },
   "public": {
     "heroTitle": "Welcome to Vision Church",
@@ -26,8 +40,12 @@
     "weekday": "Midweek groups",
     "weekdayTimes": "Wednesday 19:30 (placeholder)",
     "ctaLogin": "Sign in",
-    "ctaLearn": "Learn more",
-    "placeholderNote": "Service times will be updated by the communications team."
+    "ctaLearn": "News",
+    "placeholderNote": "Service times will be updated by the communications team.",
+    "visitEyebrow": "Visit",
+    "visitTitle": "Come worship with us",
+    "visitBody": "Everyone is welcome — members, guests, and anyone exploring faith.",
+    "footerNote": "Vision Church — worship, love, and serve."
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -48,8 +66,12 @@
     "tasks": "Tasks",
     "emptyHint": "Counts come from live queries — 0 until records exist.",
     "myProfile": "My profile",
+    "myEvents": "My events",
+    "myTasks": "My tasks",
     "noPersonLinked": "This login is not linked to a person record yet. Ask staff to connect it.",
-    "noAccess": "You do not have permission to view this section"
+    "noAccess": "You do not have permission to view this section",
+    "emptyEvents": "No upcoming events.",
+    "emptyTasks": "No tasks assigned."
   },
   "people": {
     "title": "People",
@@ -169,5 +191,163 @@
   },
   "empty": {
     "back": "Go back"
+  },
+  "events": {
+    "title": "Events",
+    "new": "Create event",
+    "empty": "No events this month.",
+    "name": "Name",
+    "description": "Description",
+    "startsAt": "Starts",
+    "endsAt": "Ends",
+    "location": "Location",
+    "status": "Status",
+    "orgUnit": "Responsible unit",
+    "register": "Register",
+    "attendance": "Attendance",
+    "registrations": "Registrations",
+    "bookResource": "Book room / vehicle / equipment",
+    "bookingConflict": "This time overlaps another booking. Pick a different slot.",
+    "bookings": "Bookings",
+    "prev": "Previous",
+    "next": "Next",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat",
+    "sun": "Sun"
+  },
+  "eventStatuses": {
+    "draft": "Draft",
+    "published": "Published",
+    "cancelled": "Cancelled",
+    "done": "Done"
+  },
+  "registrationStatuses": {
+    "registered": "Registered",
+    "waitlist": "Waitlist",
+    "attended": "Attended",
+    "no_show": "No-show"
+  },
+  "resources": {
+    "title": "Rooms, vehicles, equipment",
+    "new": "Add resource",
+    "empty": "No rooms or vehicles yet.",
+    "name": "Name",
+    "type": "Type",
+    "capacity": "Capacity"
+  },
+  "resourceTypes": {
+    "room": "Room",
+    "vehicle": "Vehicle",
+    "equipment": "Equipment"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "new": "Assign task",
+    "empty": "No tasks yet.",
+    "titleField": "Title",
+    "description": "Description",
+    "dueOn": "Due",
+    "assignees": "Assignees",
+    "checklist": "Checklist",
+    "all": "All",
+    "mine": "Mine",
+    "overdue": "Overdue"
+  },
+  "taskStatuses": {
+    "open": "Open",
+    "in_progress": "In progress",
+    "done": "Done",
+    "cancelled": "Cancelled"
+  },
+  "finance": {
+    "title": "Finance",
+    "new": "Record transaction",
+    "empty": "No transactions yet.",
+    "direction": "In / Out",
+    "in": "Income",
+    "out": "Expense",
+    "amount": "Amount",
+    "account": "Account",
+    "fund": "Fund",
+    "category": "Category",
+    "donor": "Donor",
+    "method": "Method",
+    "cash": "Cash",
+    "bank": "Bank",
+    "online": "Online",
+    "reference": "Reference",
+    "net": "Net",
+    "excel": "Export Excel",
+    "reports": "Monthly report"
+  },
+  "documents": {
+    "title": "Documents",
+    "upload": "Upload",
+    "empty": "No documents yet.",
+    "type": "Type",
+    "visibility": "Visibility",
+    "public": "Public files"
+  },
+  "visibility": {
+    "public": "Public",
+    "members": "Members",
+    "leaders": "Leaders"
+  },
+  "news": {
+    "title": "News",
+    "manage": "Announcements",
+    "new": "Post announcement",
+    "empty": "No announcements yet.",
+    "emptyPublic": "No public news yet.",
+    "body": "Body",
+    "publish": "Publish now",
+    "titleEn": "Title (EN)",
+    "bodyEn": "Body (EN)",
+    "titleKo": "Title (KO)",
+    "bodyKo": "Body (KO)"
+  },
+  "discipleship": {
+    "title": "Discipleship",
+    "newTrack": "Create track",
+    "empty": "No discipleship tracks yet.",
+    "name": "Track name",
+    "description": "Description",
+    "session": "Session",
+    "sessions": "Sessions",
+    "enroll": "Enroll",
+    "enrollments": "Enrollments",
+    "completed": "completed",
+    "active": "active"
+  },
+  "missions": {
+    "title": "Missions",
+    "new": "New campaign",
+    "empty": "No campaigns yet.",
+    "name": "Name",
+    "goal": "Goal",
+    "addContact": "Add contact",
+    "contacts": "Contacts",
+    "activities": "Activities",
+    "contactAdded": "Contact added"
+  },
+  "reports": {
+    "title": "Leadership reports",
+    "pdf": "Print / PDF",
+    "printHint": "Use the browser Print dialog to save a PDF.",
+    "byStatus": "Members by status",
+    "byUnit": "By department",
+    "interns": "Intern end dates",
+    "attendance": "Event attendance",
+    "overdue": "Overdue tasks",
+    "finance": "Finance",
+    "tracks": "Discipleship tracks"
+  },
+  "audit": {
+    "title": "Audit log",
+    "empty": "No audited changes yet."
   }
 }

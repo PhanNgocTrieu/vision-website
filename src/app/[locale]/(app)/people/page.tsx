@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
+import { PageHeader } from "@/components/page-header";
 import { PeopleFilters } from "@/components/people/people-filters";
 import { PeopleTable } from "@/components/people/people-table";
 import { PermissionEmpty } from "@/components/permission-empty";
@@ -51,14 +52,16 @@ export default async function PeoplePage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">{t("people.title")}</h1>
-        {canWrite ? (
-          <Button asChild className="h-11">
-            <Link href="/people/new">{t("people.new")}</Link>
-          </Button>
-        ) : null}
-      </div>
+      <PageHeader
+        title={t("people.title")}
+        actions={
+          canWrite ? (
+            <Button asChild>
+              <Link href="/people/new">{t("people.new")}</Link>
+            </Button>
+          ) : null
+        }
+      />
       <PeopleFilters
         values={filters}
         statuses={statuses.map((status) => ({ id: status.id, label: status.label }))}

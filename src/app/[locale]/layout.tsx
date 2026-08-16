@@ -7,17 +7,21 @@ import { notFound } from "next/navigation";
 
 import { Toaster } from "@/components/ui/sonner";
 import { routing, localizedPath } from "@/i18n/routing";
+import { clerkAppearance } from "@/lib/clerk-appearance";
 
 const beVietnam = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 const notoSansKr = Noto_Sans_KR({
   subsets: ["latin"],
   variable: "--font-kr",
-  weight: ["400", "500", "700"],
+  weight: ["400", "700"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -45,6 +49,7 @@ export default async function LocaleLayout({
 
   return (
     <ClerkProvider
+      appearance={clerkAppearance}
       signInUrl={localizedPath(locale, "/sign-in")}
       signUpUrl={localizedPath(locale, "/sign-up")}
       afterSignOutUrl={localizedPath(locale, "/")}

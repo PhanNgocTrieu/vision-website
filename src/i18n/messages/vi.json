@@ -15,7 +15,21 @@
     "people": "Thành viên",
     "org": "Ban ngành",
     "events": "Sự kiện",
-    "tasks": "Công việc"
+    "tasks": "Công việc",
+    "resources": "Phòng / xe",
+    "finance": "Tài chính",
+    "documents": "Tài liệu",
+    "news": "Tin tức",
+    "discipleship": "Môn đồ hóa",
+    "missions": "Truyền giáo",
+    "reports": "Báo cáo",
+    "audit": "Nhật ký",
+    "groups": {
+      "overview": "Trang chính",
+      "community": "Cộng đồng",
+      "operations": "Vận hành",
+      "stewardship": "Quản trị"
+    }
   },
   "public": {
     "heroTitle": "Chào mừng đến với Hội Thánh Vision",
@@ -26,8 +40,12 @@
     "weekday": "Nhóm nhỏ giữa tuần",
     "weekdayTimes": "Thứ Tư 19:30 (sẽ cập nhật)",
     "ctaLogin": "Đăng nhập",
-    "ctaLearn": "Tìm hiểu thêm",
-    "placeholderNote": "Thông tin giờ lễ sẽ được cập nhật bởi ban truyền thông."
+    "ctaLearn": "Tin tức",
+    "placeholderNote": "Thông tin giờ lễ sẽ được cập nhật bởi ban truyền thông.",
+    "visitEyebrow": "Thăm viếng",
+    "visitTitle": "Đến thờ phượng cùng chúng tôi",
+    "visitBody": "Mọi người đều được chào đón — tín hữu, khách, và người đang tìm hiểu đức tin.",
+    "footerNote": "Hội Thánh Vision — thờ phượng, yêu thương, phục vụ."
   },
   "auth": {
     "signInTitle": "Đăng nhập",
@@ -48,8 +66,12 @@
     "tasks": "Công việc",
     "emptyHint": "Số liệu lấy từ truy vấn — chưa có dữ liệu thì hiển thị 0.",
     "myProfile": "Hồ sơ của tôi",
+    "myEvents": "Sự kiện của tôi",
+    "myTasks": "Công việc của tôi",
     "noPersonLinked": "Tài khoản chưa gắn với hồ sơ thành viên. Hãy nhờ ban chấp sự liên kết.",
-    "noAccess": "Bạn không có quyền xem mục này"
+    "noAccess": "Bạn không có quyền xem mục này",
+    "emptyEvents": "Chưa có sự kiện sắp tới.",
+    "emptyTasks": "Chưa có công việc được giao."
   },
   "people": {
     "title": "Thành viên",
@@ -169,5 +191,163 @@
   },
   "empty": {
     "back": "Quay lại"
+  },
+  "events": {
+    "title": "Sự kiện",
+    "new": "Tạo sự kiện",
+    "empty": "Chưa có sự kiện trong tháng này.",
+    "name": "Tên",
+    "description": "Mô tả",
+    "startsAt": "Bắt đầu",
+    "endsAt": "Kết thúc",
+    "location": "Địa điểm",
+    "status": "Trạng thái",
+    "orgUnit": "Ban phụ trách",
+    "register": "Đăng ký tham dự",
+    "attendance": "Điểm danh",
+    "registrations": "Danh sách đăng ký",
+    "bookResource": "Đặt phòng / xe / thiết bị",
+    "bookingConflict": "Khung giờ này đã được đặt. Chọn thời gian khác.",
+    "bookings": "Đặt chỗ",
+    "prev": "Trước",
+    "next": "Sau",
+    "mon": "T2",
+    "tue": "T3",
+    "wed": "T4",
+    "thu": "T5",
+    "fri": "T6",
+    "sat": "T7",
+    "sun": "CN"
+  },
+  "eventStatuses": {
+    "draft": "Nháp",
+    "published": "Công bố",
+    "cancelled": "Hủy",
+    "done": "Đã xong"
+  },
+  "registrationStatuses": {
+    "registered": "Đã đăng ký",
+    "waitlist": "Chờ",
+    "attended": "Có mặt",
+    "no_show": "Vắng"
+  },
+  "resources": {
+    "title": "Phòng, xe, thiết bị",
+    "new": "Thêm tài nguyên",
+    "empty": "Chưa có phòng hoặc xe.",
+    "name": "Tên",
+    "type": "Loại",
+    "capacity": "Sức chứa"
+  },
+  "resourceTypes": {
+    "room": "Phòng",
+    "vehicle": "Xe",
+    "equipment": "Thiết bị"
+  },
+  "tasks": {
+    "title": "Công việc",
+    "new": "Giao việc",
+    "empty": "Chưa có công việc.",
+    "titleField": "Tiêu đề",
+    "description": "Mô tả",
+    "dueOn": "Hạn",
+    "assignees": "Người làm",
+    "checklist": "Checklist",
+    "all": "Tất cả",
+    "mine": "Của tôi",
+    "overdue": "Quá hạn"
+  },
+  "taskStatuses": {
+    "open": "Mở",
+    "in_progress": "Đang làm",
+    "done": "Xong",
+    "cancelled": "Hủy"
+  },
+  "finance": {
+    "title": "Tài chính",
+    "new": "Ghi giao dịch",
+    "empty": "Chưa có giao dịch.",
+    "direction": "Thu / Chi",
+    "in": "Thu",
+    "out": "Chi",
+    "amount": "Số tiền",
+    "account": "Tài khoản",
+    "fund": "Quỹ",
+    "category": "Hạng mục",
+    "donor": "Người dâng",
+    "method": "Hình thức",
+    "cash": "Tiền mặt",
+    "bank": "Chuyển khoản",
+    "online": "Trực tuyến",
+    "reference": "Số tham chiếu",
+    "net": "Còn lại",
+    "excel": "Xuất Excel",
+    "reports": "Báo cáo tháng"
+  },
+  "documents": {
+    "title": "Tài liệu",
+    "upload": "Tải lên",
+    "empty": "Chưa có tài liệu.",
+    "type": "Loại",
+    "visibility": "Hiển thị",
+    "public": "Tài liệu công khai"
+  },
+  "visibility": {
+    "public": "Công khai",
+    "members": "Thành viên",
+    "leaders": "Ban lãnh đạo"
+  },
+  "news": {
+    "title": "Tin tức",
+    "manage": "Thông báo",
+    "new": "Đăng thông báo",
+    "empty": "Chưa có thông báo.",
+    "emptyPublic": "Chưa có tin công khai.",
+    "body": "Nội dung",
+    "publish": "Đăng ngay",
+    "titleEn": "Tiêu đề (EN)",
+    "bodyEn": "Nội dung (EN)",
+    "titleKo": "Tiêu đề (KO)",
+    "bodyKo": "Nội dung (KO)"
+  },
+  "discipleship": {
+    "title": "Môn đồ hóa",
+    "newTrack": "Tạo lộ trình",
+    "empty": "Chưa có lớp môn đồ hóa.",
+    "name": "Tên lộ trình",
+    "description": "Mô tả",
+    "session": "Buổi học",
+    "sessions": "Các buổi",
+    "enroll": "Ghi danh",
+    "enrollments": "Học viên",
+    "completed": "Hoàn thành",
+    "active": "Đang học"
+  },
+  "missions": {
+    "title": "Truyền giáo",
+    "new": "Chiến dịch mới",
+    "empty": "Chưa có chiến dịch.",
+    "name": "Tên",
+    "goal": "Mục tiêu",
+    "addContact": "Thêm liên hệ",
+    "contacts": "Danh bạ",
+    "activities": "Hoạt động",
+    "contactAdded": "Đã thêm liên hệ"
+  },
+  "reports": {
+    "title": "Báo cáo lãnh đạo",
+    "pdf": "In / PDF",
+    "printHint": "Dùng In của trình duyệt để lưu PDF.",
+    "byStatus": "Thành viên theo tình trạng",
+    "byUnit": "Theo ban ngành",
+    "interns": "Thực tập sắp kết thúc",
+    "attendance": "Điểm danh sự kiện",
+    "overdue": "Công việc quá hạn",
+    "finance": "Tài chính",
+    "tracks": "Lộ trình môn đồ"
+  },
+  "audit": {
+    "title": "Nhật ký kiểm tra",
+    "empty": "Chưa có thay đổi được ghi lại."
   }
 }

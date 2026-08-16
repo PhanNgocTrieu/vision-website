@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 
 export const StatCard = ({
   title,
@@ -7,14 +7,14 @@ export const StatCard = ({
   title: string;
   value: number;
 }) => (
-  <Card>
-    <CardHeader className="pb-2">
-      <CardTitle className="text-sm font-medium text-muted-foreground">
+  <Card className="border-none ring-1 ring-foreground/8">
+    <CardContent className="pt-1">
+      <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
         {title}
-      </CardTitle>
-    </CardHeader>
-    <CardContent>
-      <p className="text-3xl font-semibold tabular-nums">{value}</p>
+      </p>
+      <p className="mt-2 text-3xl font-semibold tabular-nums tracking-tight">
+        {value}
+      </p>
     </CardContent>
   </Card>
 );

@@ -227,26 +227,25 @@ export const getDashboardCounts = async (grants: RoleGrant[]) => {
     return { members: 0, seekers: 0, interns: 0 };
   }
 
-  const [{ members }] = await db
-    .select({ members: sql<number>`count(*)::int` })
-    .from(people)
-    .where(
-      and(isNull(people.deletedAt), eq(people.classification, "member")),
-    );
+  const [[peopleCounts], [internRow]] = await Promise.all([
+    db
+      .select({
+        members: sql<number>`count(*) filter (where ${people.classification} = 'member')::int`,
+        seekers: sql<number>`count(*) filter (where ${people.classification} = 'seeker')::int`,
+      })
+      .from(people)
+      .where(isNull(people.deletedAt)),
+    db
+      .select({ interns: sql<number>`count(*)::int` })
+      .from(orgMemberships)
+      .where(
+        and(eq(orgMemberships.status, "intern"), isNull(orgMemberships.endedOn)),
+      ),
+  ]);
 
-  const [{ seekers }] = await db
-    .select({ seekers: sql<number>`count(*)::int` })
-    .from(people)
-    .where(
-      and(isNull(people.deletedAt), eq(people.classification, "seeker")),
-    );
-
-  const [{ interns }] = await db
-    .select({ interns: sql<number>`count(*)::int` })
-    .from(orgMemberships)
-    .where(
-      and(eq(orgMemberships.status, "intern"), isNull(orgMemberships.endedOn)),
-    );
-
-  return { members, seekers, interns };
+  return {
+    members: peopleCounts?.members ?? 0,
+    seekers: peopleCounts?.seekers ?? 0,
+    interns: internRow?.interns ?? 0,
+  };
 };

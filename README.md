@@ -17,6 +17,20 @@ Install Git/Node **per OS**, then follow the phase that matches your checkout:
 
 Index and the rule for future phases: [.agents/phases/README.md](.agents/phases/README.md).
 
+## Beginner documentation
+
+If you are new to this stack, start here (what each library is, why we use it, how to install/use/fix it, plus architecture pictures):
+
+| Doc | Contents |
+|---|---|
+| [docs/README.md](docs/README.md) | Map of all beginner docs |
+| [docs/00-start-here.md](docs/00-start-here.md) | Mental model of the product |
+| [docs/how-to-read-the-code.md](docs/how-to-read-the-code.md) | Which `src/` files to open first |
+| [docs/technologies/](docs/technologies/README.md) | Next.js, Clerk, Neon, Drizzle, … |
+| [docs/diagram/](docs/diagram/README.md) | Architecture, sequence, class, function diagrams |
+| [docs/deploy.md](docs/deploy.md) | Real-world Vercel deploy (preview, production, domain, rollback) |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Common errors |
+
 ## Local setup (short)
 
 1. Install Node 22 LTS + Git (see Phase 0 doc for macOS / Windows / Linux).

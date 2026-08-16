@@ -20,7 +20,7 @@ Write it when the phase tracker in `implementation.md` is checked off (or when t
 |---|---|
 | 0 Foundation | [phase-0.md](./phase-0.md) |
 | 1 People, journey, org | [phase-1.md](./phase-1.md) |
-| 2 Events, rooms, tasks | *write when Phase 2 ships* |
-| 3 Finance | *write when Phase 3 ships* |
-| 4 Documents, news, i18n | *write when Phase 4 ships* |
-| 5 Discipleship, missions, PWA | *write when Phase 5 ships* |
+| 2 Events, rooms, tasks | [phase-2.md](./phase-2.md) |
+| 3 Finance | [phase-3.md](./phase-3.md) |
+| 4 Documents, news, i18n | [phase-4.md](./phase-4.md) |
+| 5 Discipleship, missions, PWA | [phase-5.md](./phase-5.md) |

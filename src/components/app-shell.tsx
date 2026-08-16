@@ -5,17 +5,12 @@ import { Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { AppNav, type AppNavItem } from "@/components/app-nav";
+import { BrandMark } from "@/components/brand-mark";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Link, usePathname } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
-
-type NavItem = {
-  href: string;
-  labelKey: "dashboard" | "people" | "org";
-  show: boolean;
-};
+import { Link } from "@/i18n/navigation";
 
 export const AppShell = ({
   children,
@@ -24,43 +19,28 @@ export const AppShell = ({
 }: {
   children: React.ReactNode;
   title: string;
-  nav: NavItem[];
+  nav: AppNavItem[];
 }) => {
   const t = useTranslations();
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const items = nav.filter((item) => item.show);
 
-  const links = (
-    <nav className="flex flex-col gap-1 p-3">
-      {items.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          onClick={() => setOpen(false)}
-          className={cn(
-            "flex h-11 items-center rounded-md px-3 text-sm font-medium",
-            pathname === item.href || pathname.startsWith(`${item.href}/`)
-              ? "bg-sidebar-accent text-sidebar-accent-foreground"
-              : "text-sidebar-foreground/80 hover:bg-sidebar-accent/70",
-          )}
-        >
-          {t(`nav.${item.labelKey}`)}
-        </Link>
-      ))}
-    </nav>
-  );
-
   return (
     <div className="flex min-h-full">
-      <aside className="hidden w-60 shrink-0 border-r bg-sidebar text-sidebar-foreground md:block">
-        <div className="flex h-16 items-center px-4 font-semibold">
-          {t("brand.short")}
+      <aside className="hidden w-64 shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex md:flex-col">
+        <Link
+          href="/dashboard"
+          className="flex h-16 items-center gap-2.5 px-5"
+        >
+          <BrandMark />
+          <span className="font-semibold tracking-tight">{t("brand.short")}</span>
+        </Link>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <AppNav items={items} />
         </div>
-        {links}
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between gap-3 border-b px-4">
+        <header className="flex h-16 items-center justify-between gap-3 border-b bg-card/70 px-4 backdrop-blur-md">
           <div className="flex items-center gap-2">
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
@@ -69,18 +49,31 @@ export const AppShell = ({
                   <span className="sr-only">{t("app.openMenu")}</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="bg-sidebar p-0 text-sidebar-foreground">
-                {links}
+              <SheetContent
+                side="left"
+                className="w-72 bg-sidebar p-0 text-sidebar-foreground"
+              >
+                <div className="flex h-16 items-center gap-2.5 px-5">
+                  <BrandMark />
+                  <span className="font-semibold">{t("brand.short")}</span>
+                </div>
+                <AppNav items={items} onNavigate={() => setOpen(false)} />
               </SheetContent>
             </Sheet>
-            <h1 className="text-lg font-semibold">{title}</h1>
+            <p className="text-sm font-medium text-muted-foreground">{title}</p>
           </div>
           <div className="flex items-center gap-3">
             <LocaleSwitcher />
-            <UserButton />
+            <UserButton
+              appearance={{
+                elements: { avatarBox: "size-9 ring-1 ring-gold/40" },
+              }}
+            />
           </div>
         </header>
-        <main className="flex-1 p-4 md:p-6">{children}</main>
+        <main className="flex-1 p-4 md:p-8">
+          <div className="mx-auto w-full max-w-6xl">{children}</div>
+        </main>
       </div>
     </div>
   );

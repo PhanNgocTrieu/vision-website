@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { eq } from "drizzle-orm";
+import { cache } from "react";
 
 import {
   permissions,
@@ -8,7 +9,7 @@ import {
   userRoles,
   users,
 } from "@/db/schema";
-import { getDb } from "@/lib/db";
+import { getDb, withDbRetry } from "@/lib/db";
 import { syncCurrentClerkUser } from "@/lib/clerk-sync";
 import {
   type RoleGrant,
@@ -58,37 +59,46 @@ const groupGrants = (
   return [...map.values()];
 };
 
-export const getAccessContext = async (): Promise<AccessContext | null> => {
+const loadAccessContext = async (): Promise<AccessContext | null> => {
   const { userId: clerkUserId } = await auth();
   if (!clerkUserId) {
     return null;
   }
 
-  const user = await syncCurrentClerkUser();
-  if (!user) {
+  try {
+    return await withDbRetry(async () => {
+      const user = await syncCurrentClerkUser();
+      if (!user) {
+        return null;
+      }
+
+      const db = getDb();
+      const rows = await db
+        .select({
+          roleCode: roles.code,
+          orgUnitId: userRoles.orgUnitId,
+          permissionCode: permissions.code,
+        })
+        .from(userRoles)
+        .innerJoin(roles, eq(userRoles.roleId, roles.id))
+        .innerJoin(rolePermissions, eq(rolePermissions.roleId, roles.id))
+        .innerJoin(permissions, eq(rolePermissions.permissionId, permissions.id))
+        .where(eq(userRoles.userId, user.id));
+
+      return {
+        clerkUserId,
+        userId: user.id,
+        ownPersonId: user.personId,
+        grants: groupGrants(rows),
+      };
+    });
+  } catch (error) {
+    console.error("Database unavailable for access context", error);
     return null;
   }
-
-  const db = getDb();
-  const rows = await db
-    .select({
-      roleCode: roles.code,
-      orgUnitId: userRoles.orgUnitId,
-      permissionCode: permissions.code,
-    })
-    .from(userRoles)
-    .innerJoin(roles, eq(userRoles.roleId, roles.id))
-    .innerJoin(rolePermissions, eq(rolePermissions.roleId, roles.id))
-    .innerJoin(permissions, eq(rolePermissions.permissionId, permissions.id))
-    .where(eq(userRoles.userId, user.id));
-
-  return {
-    clerkUserId,
-    userId: user.id,
-    ownPersonId: user.personId,
-    grants: groupGrants(rows),
-  };
 };
+
+export const getAccessContext = cache(loadAccessContext);
 
 export const requireAccess = async (): Promise<AccessContext> => {
   const context = await getAccessContext();

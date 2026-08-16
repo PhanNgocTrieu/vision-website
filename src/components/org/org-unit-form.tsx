@@ -52,7 +52,7 @@ export const OrgUnitForm = ({
       </div>
       <div className="grid gap-2">
         <Label>{t("org.type")}</Label>
-        <select className="h-11 rounded-md border px-2" {...form.register("type")}>
+        <select className="native-select" {...form.register("type")}>
           {types.map((type) => (
             <option key={type} value={type}>
               {t(`orgTypes.${type}`)}
@@ -62,7 +62,7 @@ export const OrgUnitForm = ({
       </div>
       <div className="grid gap-2">
         <Label>{t("org.parent")}</Label>
-        <select className="h-11 rounded-md border px-2" {...form.register("parentId")}>
+        <select className="native-select" {...form.register("parentId")}>
           <option value="">{t("org.none")}</option>
           {parents.map((parent) => (
             <option key={parent.id} value={parent.id}>
