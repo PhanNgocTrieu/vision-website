@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "title": "비전 교회",
+    "description": "비전 교회에 오신 것을 환영합니다 — 예배와 섬김의 공동체입니다."
+  },
+  "brand": {
+    "name": "비전 교회",
+    "short": "Vision"
+  },
+  "nav": {
+    "home": "홈",
+    "signIn": "로그인",
+    "signOut": "로그아웃",
+    "dashboard": "현황",
+    "people": "성도",
+    "org": "부서",
+    "events": "행사",
+    "tasks": "사역"
+  },
+  "public": {
+    "heroTitle": "비전 교회에 오신 것을 환영합니다",
+    "heroBody": "하나님을 예배하고, 서로를 사랑하며, 도시를 섬기는 믿음의 가족입니다.",
+    "serviceTimes": "예배 시간",
+    "sunday": "주일",
+    "sundayTimes": "09:00, 11:00",
+    "weekday": "주중 모임",
+    "weekdayTimes": "수요일 19:30 (예정)",
+    "ctaLogin": "로그인",
+    "ctaLearn": "더 알아보기",
+    "placeholderNote": "예배 시간은 홍보팀에서 업데이트합니다."
+  },
+  "auth": {
+    "signInTitle": "로그인",
+    "signUpHidden": "공개 회원가입은 닫혀 있습니다. 필요 시 교역자가 계정을 초대합니다."
+  },
+  "app": {
+    "shellTitle": "교회 행정",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기"
+  },
+  "dashboard": {
+    "title": "현황",
+    "welcome": "안녕하세요",
+    "members": "성도",
+    "seekers": "구도자",
+    "interns": "활동 중인 인턴",
+    "events": "행사",
+    "tasks": "사역",
+    "emptyHint": "숫자는 실시간 조회입니다. 기록이 없으면 0입니다.",
+    "myProfile": "내 프로필",
+    "noPersonLinked": "이 로그인은 아직 성도 기록과 연결되어 있지 않습니다.",
+    "noAccess": "이 항목을 볼 권한이 없습니다"
+  },
+  "people": {
+    "title": "성도",
+    "new": "사람 추가",
+    "edit": "수정",
+    "search": "이름 또는 전화번호 검색",
+    "classification": "분류",
+    "status": "상태",
+    "orgUnit": "부서 / 그룹",
+    "all": "전체",
+    "empty": "아직 기록이 없습니다. 첫 구도자를 추가하세요.",
+    "softDeleted": "보관됨",
+    "delete": "기록 보관",
+    "deleteConfirm": "명단에서 이 사람을 숨길까요? 영구 삭제가 아닙니다.",
+    "profile": "프로필",
+    "family": "가족",
+    "journey": "여정",
+    "memberships": "소속",
+    "notes": "내부 메모",
+    "givenName": "이름",
+    "familyName": "성",
+    "preferredName": "호칭",
+    "birthday": "생일",
+    "gender": "성별",
+    "email": "이메일",
+    "phone": "전화",
+    "address": "주소",
+    "locale": "언어",
+    "save": "저장",
+    "cancel": "취소",
+    "statusReason": "상태 변경 사유",
+    "addJourney": "여정 추가",
+    "journeyType": "유형",
+    "journeyTitle": "제목",
+    "journeyBody": "내용",
+    "occurredOn": "날짜",
+    "addHousehold": "가정 추가",
+    "householdName": "가정 이름",
+    "relationship": "관계",
+    "addMembership": "부서 추가",
+    "orgRole": "부서 역할",
+    "membershipStatus": "상태",
+    "startedOn": "시작",
+    "endedOn": "종료",
+    "internshipEndsOn": "인턴 종료일",
+    "progress": "진행률",
+    "endMembership": "종료",
+    "selfReadOnly": "본인 기록을 보고 있습니다 (읽기 전용)."
+  },
+  "org": {
+    "title": "조직",
+    "new": "단위 만들기",
+    "empty": "아직 부서, 사역, 그룹이 없습니다.",
+    "type": "유형",
+    "name": "이름",
+    "slug": "슬러그",
+    "parent": "상위 단위",
+    "none": "없음",
+    "leader": "리더",
+    "schedule": "모임 일정",
+    "location": "장소",
+    "capacity": "정원",
+    "active": "활성",
+    "roster": "명단",
+    "liveCount": "현재 섬김",
+    "interns": "인턴"
+  },
+  "classifications": {
+    "seeker": "구도자",
+    "believer": "새신자",
+    "member": "교인",
+    "intern": "인턴",
+    "child": "어린이",
+    "alumni": "이전 성도"
+  },
+  "orgTypes": {
+    "department": "부서",
+    "ministry": "사역",
+    "group": "그룹",
+    "class": "반",
+    "mission_team": "선교팀"
+  },
+  "orgRoles": {
+    "leader": "리더",
+    "member": "멤버",
+    "intern": "인턴",
+    "assistant": "부리더"
+  },
+  "membershipStatuses": {
+    "active": "활성",
+    "intern": "인턴",
+    "paused": "일시중지",
+    "ended": "종료"
+  },
+  "relationships": {
+    "head": "세대주",
+    "spouse": "배우자",
+    "child": "자녀",
+    "other": "기타"
+  },
+  "journeyTypes": {
+    "first_visit": "첫 방문",
+    "baptism": "세례",
+    "membership": "교인 등록",
+    "dept_join": "부서 가입",
+    "dept_leave": "부서 탈퇴",
+    "event": "행사",
+    "discipleship": "제자훈련",
+    "mission": "선교",
+    "note": "메모"
+  },
+  "errors": {
+    "forbidden": "이 작업을 할 권한이 없습니다.",
+    "notFound": "찾을 수 없습니다.",
+    "generic": "문제가 발생했습니다. 다시 시도해 주세요.",
+    "db": "데이터베이스에 연결되지 않았습니다."
+  },
+  "empty": {
+    "back": "돌아가기"
+  }
+}

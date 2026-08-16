@@ -8,6 +8,7 @@ System and component diagrams: [architecture.md](./architecture.md).
 
 - Work one phase at a time. Do not start Phase N+1 until Phase N is checked off.
 - Update the trackers when a task is done: `[ ]` not started → `[~]` in progress → `[x]` done.
+- When a phase ships, write [phases/phase-N.md](./phases/README.md) (packages, OS install, env, verify). Do not skip this.
 - Database schema changes in `src/db/` still require asking first (`AGENTS.md`).
 
 ---
@@ -172,8 +173,8 @@ Update the **Status** column as you go. Detail checklists are under each phase.
 
 | Phase | Name | Status | Depends on | Unlocks |
 |---|---|---|---|---|
-| 0 | Foundation (repo, design, auth, DB connection) | `[ ]` not started | — | Anything else |
-| 1 | People, journey, org units | `[ ]` not started | Phase 0 + database.md Phase 1 SQL | Directory, interns, dashboards |
+| 0 | Foundation (repo, design, auth, DB connection) | `[~]` in progress | — | Anything else |
+| 1 | People, journey, org units | `[~]` in progress | Phase 0 + database.md Phase 1 SQL | Directory, interns, dashboards |
 | 2 | Events, rooms, tasks | `[ ]` not started | Phase 1 | Calendar, serving teams |
 | 3 | Finance | `[ ]` not started | Phase 1 | Offerings, expenses, monthly report |
 | 4 | Documents, news, i18n polish, notifications | `[ ]` not started | Phase 1 | Tài liệu, tin tức, VI/EN/KO content |
@@ -212,19 +213,19 @@ Update the **Status** column as you go. Detail checklists are under each phase.
 
 ### Tracker — Phase 0
 
-- [ ] Next.js + TypeScript + Tailwind scaffolded
-- [ ] shadcn/ui initialized (Radix)
-- [ ] Design tokens (color, type, radius) applied
+- [x] Next.js + TypeScript + Tailwind scaffolded
+- [x] shadcn/ui initialized (Radix)
+- [x] Design tokens (color, type, radius) applied
 - [ ] Vercel CLI installed and project linked
-- [ ] Neon + Clerk Marketplace integrations
+- [~] Neon + Clerk Marketplace integrations
 - [ ] `.env.local` via `vercel env pull`
-- [ ] `getDb()` lazy Neon + Drizzle client
-- [ ] Clerk sign-in (email and phone)
-- [ ] Protected app layout
-- [ ] next-intl VI / EN / KO shell
-- [ ] Public home + empty dashboard
+- [x] `getDb()` lazy Neon + Drizzle client
+- [x] Clerk sign-in (email and phone)
+- [x] Protected app layout
+- [x] next-intl VI / EN / KO shell
+- [x] Public home + empty dashboard
 - [ ] First Vercel preview deploy
-- [ ] README: how to run locally
+- [x] README: how to run locally
 
 **Definition of done:** A reviewer can open the preview URL, switch language, sign in, and see an empty dashboard. No people data yet.
 
@@ -267,20 +268,20 @@ Update the **Status** column as you go. Detail checklists are under each phase.
 
 ### Tracker — Phase 1
 
-- [ ] Phase 1 tables in Drizzle (asked + approved)
-- [ ] Seed `member_statuses` and `roles`
-- [ ] Clerk → `users` sync
-- [ ] People list + filters
-- [ ] Create / edit person
-- [ ] Soft delete
-- [ ] Status change writes `member_status_history`
-- [ ] Journey entries CRUD
-- [ ] Households
-- [ ] Org units CRUD + hierarchy
-- [ ] Org memberships (active / intern / ended)
-- [ ] Permission checks on actions
-- [ ] Admin vs member dashboard numbers
-- [ ] Tests for RBAC helpers and membership queries
+- [x] Phase 1 tables in Drizzle (asked + approved)
+- [x] Seed `member_statuses` and `roles`
+- [x] Clerk → `users` sync
+- [x] People list + filters
+- [x] Create / edit person
+- [x] Soft delete
+- [x] Status change writes `member_status_history`
+- [x] Journey entries CRUD
+- [x] Households
+- [x] Org units CRUD + hierarchy
+- [x] Org memberships (active / intern / ended)
+- [x] Permission checks on actions
+- [x] Admin vs member dashboard numbers
+- [x] Tests for RBAC helpers and membership queries
 
 **Definition of done:** An admin can add a seeker, move them to intern on a ban, log journey events, and a member can sign in and see only their own record.
 
@@ -447,6 +448,7 @@ Same Neon database. Do not build a second schema.
 5. Detail / dashboard widgets  
 6. i18n strings  
 7. Preview deploy + check the phase tracker  
+8. Write `/.agents/phases/phase-N.md` (install packages, platform steps, what this phase needs)  
 
 Do not design every screen in Figma before Phase 0. Design **the screens for the current phase** only.
 
@@ -473,6 +475,6 @@ Do not design every screen in Figma before Phase 0. Design **the screens for the
 | 2026-08-16 | One Postgres (Neon), people-centered model — see database.md |
 | 2026-08-16 | Next.js + Clerk + Drizzle + shadcn + next-intl + Blob |
 | 2026-08-16 | Mobile = responsive + PWA first; native after Phase 5 |
-| 2026-08-16 | Public sign-up closed at launch; staff create people and invite login |
+| 2026-08-16 | Phase 0–1 implementation started on `feature/phase-0-1-foundation`; Neon project `vision-church` created |
 
 When a decision changes, add a row here and update the relevant phase tracker.

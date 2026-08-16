@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "title": "Vision Church",
+    "description": "Welcome to Vision Church — a community of faith, worship, and service."
+  },
+  "brand": {
+    "name": "Vision Church",
+    "short": "Vision"
+  },
+  "nav": {
+    "home": "Home",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "dashboard": "Dashboard",
+    "people": "People",
+    "org": "Organization",
+    "events": "Events",
+    "tasks": "Tasks"
+  },
+  "public": {
+    "heroTitle": "Welcome to Vision Church",
+    "heroBody": "A family of faith — worshiping God, loving one another, and serving the city.",
+    "serviceTimes": "Service times",
+    "sunday": "Sunday",
+    "sundayTimes": "9:00 and 11:00",
+    "weekday": "Midweek groups",
+    "weekdayTimes": "Wednesday 19:30 (placeholder)",
+    "ctaLogin": "Sign in",
+    "ctaLearn": "Learn more",
+    "placeholderNote": "Service times will be updated by the communications team."
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "signUpHidden": "Public sign-up is closed. Staff will invite an account when needed."
+  },
+  "app": {
+    "shellTitle": "Church management",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hello",
+    "members": "Members",
+    "seekers": "Seekers",
+    "interns": "Active interns",
+    "events": "Events",
+    "tasks": "Tasks",
+    "emptyHint": "Counts come from live queries — 0 until records exist.",
+    "myProfile": "My profile",
+    "noPersonLinked": "This login is not linked to a person record yet. Ask staff to connect it.",
+    "noAccess": "You do not have permission to view this section"
+  },
+  "people": {
+    "title": "People",
+    "new": "Add person",
+    "edit": "Edit",
+    "search": "Search name or phone",
+    "classification": "Classification",
+    "status": "Status",
+    "orgUnit": "Ministry / group",
+    "all": "All",
+    "empty": "No people yet. Add the first seeker.",
+    "softDeleted": "Archived",
+    "delete": "Archive record",
+    "deleteConfirm": "Hide this person from the directory? This is a soft delete.",
+    "profile": "Profile",
+    "family": "Family",
+    "journey": "Journey",
+    "memberships": "Memberships",
+    "notes": "Pastoral notes",
+    "givenName": "Given name",
+    "familyName": "Family name",
+    "preferredName": "Preferred name",
+    "birthday": "Birthday",
+    "gender": "Gender",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "locale": "Language",
+    "save": "Save",
+    "cancel": "Cancel",
+    "statusReason": "Reason for status change",
+    "addJourney": "Add journey entry",
+    "journeyType": "Type",
+    "journeyTitle": "Title",
+    "journeyBody": "Notes",
+    "occurredOn": "Date",
+    "addHousehold": "Add household",
+    "householdName": "Household name",
+    "relationship": "Relationship",
+    "addMembership": "Add to unit",
+    "orgRole": "Role in unit",
+    "membershipStatus": "Status",
+    "startedOn": "Started",
+    "endedOn": "Ended",
+    "internshipEndsOn": "Internship ends",
+    "progress": "Progress",
+    "endMembership": "End",
+    "selfReadOnly": "You are viewing your own record (read-only)."
+  },
+  "org": {
+    "title": "Organization",
+    "new": "Create unit",
+    "empty": "No departments, ministries, or groups yet.",
+    "type": "Type",
+    "name": "Name",
+    "slug": "Slug",
+    "parent": "Parent unit",
+    "none": "None",
+    "leader": "Leader",
+    "schedule": "Meeting schedule",
+    "location": "Location",
+    "capacity": "Capacity",
+    "active": "Active",
+    "roster": "Roster",
+    "liveCount": "Serving now",
+    "interns": "Interns"
+  },
+  "classifications": {
+    "seeker": "Seeker",
+    "believer": "Believer",
+    "member": "Member",
+    "intern": "Intern",
+    "child": "Child",
+    "alumni": "Alumni"
+  },
+  "orgTypes": {
+    "department": "Department",
+    "ministry": "Ministry",
+    "group": "Group",
+    "class": "Class",
+    "mission_team": "Mission team"
+  },
+  "orgRoles": {
+    "leader": "Leader",
+    "member": "Member",
+    "intern": "Intern",
+    "assistant": "Assistant"
+  },
+  "membershipStatuses": {
+    "active": "Active",
+    "intern": "Intern",
+    "paused": "Paused",
+    "ended": "Ended"
+  },
+  "relationships": {
+    "head": "Head",
+    "spouse": "Spouse",
+    "child": "Child",
+    "other": "Other"
+  },
+  "journeyTypes": {
+    "first_visit": "First visit",
+    "baptism": "Baptism",
+    "membership": "Membership",
+    "dept_join": "Joined a unit",
+    "dept_leave": "Left a unit",
+    "event": "Event",
+    "discipleship": "Discipleship",
+    "mission": "Mission",
+    "note": "Note"
+  },
+  "errors": {
+    "forbidden": "You do not have permission to do this.",
+    "notFound": "Not found.",
+    "generic": "Something went wrong. Please try again.",
+    "db": "Database is not connected."
+  },
+  "empty": {
+    "back": "Go back"
+  }
+}

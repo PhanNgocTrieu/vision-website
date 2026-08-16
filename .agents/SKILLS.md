@@ -15,6 +15,7 @@ This is not the data model and not the build plan. Those live in the files below
 5. [database.md](./database.md) — tables, SQL, what not to invent
 6. [features.md](./features.md) — product notes (may be incomplete)
 7. Root [AGENTS.md](../AGENTS.md) — commands, ask-first, never-do
+8. [phases/](./phases/README.md) — **per-phase install docs** (packages, OS setup, env)
 
 Do not start Phase N+1 while Phase N is unchecked. Update trackers in `implementation.md` when a phase task is done: `[ ]` → `[~]` → `[x]`.
 
@@ -161,5 +162,6 @@ Default UI language: **Vietnamese**. Member names stay as entered.
 ## 8. After a phase ships
 
 1. Check off the tracker in `implementation.md`.
-2. Set **Current phase** in `workflows.md` to the next phase.
-3. Do not start native (Phase 6) until Phase 5 has been used in real church life.
+2. Write or update [phases/phase-N.md](./phases/README.md): packages added, what the phase needs, install steps for **macOS / Windows / Linux**, commands, and how to verify.
+3. Set **Current phase** in `workflows.md` to the next phase.
+4. Do not start native (Phase 6) until Phase 5 has been used in real church life.

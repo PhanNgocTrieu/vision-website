@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "title": "Hội Thánh Vision",
+    "description": "Chào đón bạn đến với Hội Thánh Vision — cộng đồng đức tin, thờ phượng và phục vụ."
+  },
+  "brand": {
+    "name": "Hội Thánh Vision",
+    "short": "Vision"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "signIn": "Đăng nhập",
+    "signOut": "Đăng xuất",
+    "dashboard": "Tổng quan",
+    "people": "Thành viên",
+    "org": "Ban ngành",
+    "events": "Sự kiện",
+    "tasks": "Công việc"
+  },
+  "public": {
+    "heroTitle": "Chào mừng đến với Hội Thánh Vision",
+    "heroBody": "Một gia đình đức tin — thờ phượng Chúa, yêu thương nhau, và phục vụ thành phố.",
+    "serviceTimes": "Giờ thờ phượng",
+    "sunday": "Chúa Nhật",
+    "sundayTimes": "09:00 và 11:00",
+    "weekday": "Nhóm nhỏ giữa tuần",
+    "weekdayTimes": "Thứ Tư 19:30 (sẽ cập nhật)",
+    "ctaLogin": "Đăng nhập",
+    "ctaLearn": "Tìm hiểu thêm",
+    "placeholderNote": "Thông tin giờ lễ sẽ được cập nhật bởi ban truyền thông."
+  },
+  "auth": {
+    "signInTitle": "Đăng nhập",
+    "signUpHidden": "Đăng ký công khai đang đóng. Ban chấp sự sẽ mời tài khoản khi cần."
+  },
+  "app": {
+    "shellTitle": "Quản lý hội thánh",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu"
+  },
+  "dashboard": {
+    "title": "Tổng quan",
+    "welcome": "Xin chào",
+    "members": "Tín hữu",
+    "seekers": "Người tìm hiểu",
+    "interns": "Thực tập sinh đang hoạt động",
+    "events": "Sự kiện",
+    "tasks": "Công việc",
+    "emptyHint": "Số liệu lấy từ truy vấn — chưa có dữ liệu thì hiển thị 0.",
+    "myProfile": "Hồ sơ của tôi",
+    "noPersonLinked": "Tài khoản chưa gắn với hồ sơ thành viên. Hãy nhờ ban chấp sự liên kết.",
+    "noAccess": "Bạn không có quyền xem mục này"
+  },
+  "people": {
+    "title": "Thành viên",
+    "new": "Thêm người",
+    "edit": "Chỉnh sửa",
+    "search": "Tìm tên hoặc điện thoại",
+    "classification": "Phân loại",
+    "status": "Tình trạng",
+    "orgUnit": "Ban / nhóm",
+    "all": "Tất cả",
+    "empty": "Chưa có hồ sơ nào. Hãy thêm người tìm hiểu đầu tiên.",
+    "softDeleted": "Đã lưu trữ",
+    "delete": "Lưu trữ hồ sơ",
+    "deleteConfirm": "Ẩn hồ sơ này khỏi danh sách? Dữ liệu không bị xóa vĩnh viễn.",
+    "profile": "Hồ sơ",
+    "family": "Gia đình",
+    "journey": "Hành trình",
+    "memberships": "Ban ngành",
+    "notes": "Ghi chú nội bộ",
+    "givenName": "Tên",
+    "familyName": "Họ",
+    "preferredName": "Tên thường gọi",
+    "birthday": "Ngày sinh",
+    "gender": "Giới tính",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "address": "Địa chỉ",
+    "locale": "Ngôn ngữ",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "statusReason": "Lý do đổi tình trạng",
+    "addJourney": "Thêm mốc hành trình",
+    "journeyType": "Loại",
+    "journeyTitle": "Tiêu đề",
+    "journeyBody": "Nội dung",
+    "occurredOn": "Ngày",
+    "addHousehold": "Thêm hộ gia đình",
+    "householdName": "Tên hộ",
+    "relationship": "Quan hệ",
+    "addMembership": "Thêm vào ban",
+    "orgRole": "Vai trò trong ban",
+    "membershipStatus": "Trạng thái",
+    "startedOn": "Bắt đầu",
+    "endedOn": "Kết thúc",
+    "internshipEndsOn": "Kết thúc thực tập",
+    "progress": "Tiến độ",
+    "endMembership": "Kết thúc",
+    "selfReadOnly": "Bạn đang xem hồ sơ của mình (chỉ đọc)."
+  },
+  "org": {
+    "title": "Ban ngành",
+    "new": "Tạo đơn vị",
+    "empty": "Chưa có ban, mục vụ hoặc nhóm.",
+    "type": "Loại",
+    "name": "Tên",
+    "slug": "Đường dẫn",
+    "parent": "Đơn vị cha",
+    "none": "Không",
+    "leader": "Trưởng ban",
+    "schedule": "Lịch họp",
+    "location": "Địa điểm",
+    "capacity": "Sức chứa",
+    "active": "Đang hoạt động",
+    "roster": "Danh sách",
+    "liveCount": "Đang phục vụ",
+    "interns": "Thực tập sinh"
+  },
+  "classifications": {
+    "seeker": "Người tìm hiểu",
+    "believer": "Tín hữu mới",
+    "member": "Hội viên",
+    "intern": "Thực tập sinh",
+    "child": "Thiếu nhi",
+    "alumni": "Cựu thành viên"
+  },
+  "orgTypes": {
+    "department": "Ban ngành",
+    "ministry": "Mục vụ",
+    "group": "Nhóm",
+    "class": "Lớp",
+    "mission_team": "Đội truyền giáo"
+  },
+  "orgRoles": {
+    "leader": "Trưởng",
+    "member": "Thành viên",
+    "intern": "Thực tập",
+    "assistant": "Phụ tá"
+  },
+  "membershipStatuses": {
+    "active": "Đang hoạt động",
+    "intern": "Thực tập",
+    "paused": "Tạm dừng",
+    "ended": "Đã kết thúc"
+  },
+  "relationships": {
+    "head": "Chủ hộ",
+    "spouse": "Vợ/chồng",
+    "child": "Con",
+    "other": "Khác"
+  },
+  "journeyTypes": {
+    "first_visit": "Lần đầu đến nhà thờ",
+    "baptism": "Báp-têm",
+    "membership": "Gia nhập hội thánh",
+    "dept_join": "Gia nhập ban",
+    "dept_leave": "Rời ban",
+    "event": "Sự kiện",
+    "discipleship": "Môn đồ hóa",
+    "mission": "Truyền giáo",
+    "note": "Ghi chú"
+  },
+  "errors": {
+    "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+    "notFound": "Không tìm thấy.",
+    "generic": "Có lỗi xảy ra. Vui lòng thử lại.",
+    "db": "Chưa kết nối cơ sở dữ liệu."
+  },
+  "empty": {
+    "back": "Quay lại"
+  }
+}

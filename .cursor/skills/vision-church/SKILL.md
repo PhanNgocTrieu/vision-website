@@ -27,6 +27,7 @@ description: >-
 | Architecture | `.agents/architecture.md` |
 | Schema / SQL | `.agents/database.md` |
 | Commands / ask-first | `AGENTS.md` |
+| Phase install (OS + npm) | `.agents/phases/phase-N.md` |
 
 ## Non-negotiables
 
