@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   Megaphone,
   ScrollText,
+  Shield,
   Users,
   UsersRound,
   Wallet,
@@ -40,10 +41,11 @@ const ICONS: Record<string, ComponentType<{ className?: string }>> = {
   missions: Waypoints,
   reports: ScrollText,
   audit: ScrollText,
+  settings: Shield,
 };
 
 const GROUPS = [
-  { id: "overview", keys: ["dashboard"] },
+  { id: "overview", keys: ["dashboard", "settings"] },
   { id: "community", keys: ["people", "org", "discipleship", "missions"] },
   { id: "operations", keys: ["events", "resources", "tasks", "documents", "news"] },
   { id: "stewardship", keys: ["finance", "reports", "audit"] },
@@ -61,7 +63,7 @@ export const AppNav = ({
   const visible = items.filter((item) => item.show);
 
   return (
-    <nav className="flex flex-col gap-6 px-3 py-4">
+    <nav className="flex flex-col gap-5 px-2 py-3">
       {GROUPS.map((group) => {
         const rows = visible.filter((item) =>
           (group.keys as readonly string[]).includes(item.labelKey),
@@ -71,8 +73,8 @@ export const AppNav = ({
         }
 
         return (
-          <div key={group.id} className="space-y-1">
-            <p className="px-3 pb-1 text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
+          <div key={group.id} className="space-y-0.5">
+            <p className="truncate px-2 pb-1 text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
               {t(`nav.groups.${group.id}`)}
             </p>
             {rows.map((item) => {
@@ -85,14 +87,14 @@ export const AppNav = ({
                   href={item.href}
                   onClick={onNavigate}
                   className={cn(
-                    "flex h-11 items-center gap-2.5 rounded-lg px-3 text-sm transition-colors",
+                    "flex h-9 min-w-0 items-center gap-2 rounded-md px-2 text-sm transition-colors",
                     active
-                      ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground shadow-[inset_3px_0_0_0_var(--gold)]"
-                      : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
+                      ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                      : "text-sidebar-foreground/80 hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
                   )}
                 >
                   <Icon className="size-4 shrink-0 opacity-80" />
-                  {t(`nav.${item.labelKey}`)}
+                  <span className="truncate">{t(`nav.${item.labelKey}`)}</span>
                 </Link>
               );
             })}

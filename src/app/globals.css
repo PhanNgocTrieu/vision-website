@@ -74,7 +74,7 @@
   --chart-3: oklch(0.5 0.05 200);
   --chart-4: oklch(0.62 0.07 90);
   --chart-5: oklch(0.45 0.04 168);
-  --radius: 0.8rem;
+  --radius: 0.625rem;
   --sidebar: oklch(0.96 0.014 82);
   --sidebar-foreground: oklch(0.28 0.03 168);
   --sidebar-primary: oklch(0.39 0.068 168);
@@ -126,12 +126,14 @@
   }
   html {
     @apply font-sans;
+    overflow-x: hidden;
   }
   body {
     @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans), var(--font-kr), ui-sans-serif, system-ui, sans-serif;
+    overflow-wrap: break-word;
     background-image:
-      radial-gradient(ellipse 90% 55% at 50% -20%, oklch(0.55 0.06 168 / 0.09), transparent 60%),
-      radial-gradient(ellipse 45% 35% at 100% 0%, oklch(0.78 0.08 78 / 0.08), transparent 55%);
+      radial-gradient(ellipse 80% 50% at 50% -24%, oklch(0.45 0.06 168 / 0.07), transparent 58%);
     background-attachment: fixed;
   }
   h1,
@@ -143,6 +145,6 @@
 
 @layer components {
   .native-select {
-    @apply h-11 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50;
+    @apply h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50;
   }
 }

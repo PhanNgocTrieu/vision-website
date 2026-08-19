@@ -12,14 +12,14 @@ import { clerkAppearance } from "@/lib/clerk-appearance";
 const beVietnam = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
   variable: "--font-sans",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 const notoSansKr = Noto_Sans_KR({
   subsets: ["latin"],
   variable: "--font-kr",
-  weight: ["400", "700"],
+  weight: ["400", "500", "700"],
   display: "swap",
   preload: false,
 });
@@ -58,9 +58,9 @@ export default async function LocaleLayout({
     >
       <html
         lang={locale}
-        className={`${beVietnam.variable} ${notoSansKr.variable} h-full antialiased`}
+        className={`${beVietnam.variable} ${notoSansKr.variable} h-full overflow-x-hidden antialiased`}
       >
-        <body className="min-h-full bg-background font-sans text-foreground">
+        <body className="min-h-full min-w-0 bg-background font-sans text-foreground">
           <NextIntlClientProvider messages={messages}>
             {children}
             <Toaster />

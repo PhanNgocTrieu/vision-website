@@ -17,7 +17,7 @@ export const LocaleSwitcher = () => {
   const pathname = usePathname();
 
   return (
-    <div className="flex h-11 items-center rounded-full bg-secondary p-1">
+    <div className="flex h-9 items-center rounded-full bg-secondary p-0.5">
       {routing.locales.map((code) => (
         <button
           key={code}
@@ -25,8 +25,8 @@ export const LocaleSwitcher = () => {
           aria-pressed={locale === code}
           className={
             locale === code
-              ? "h-9 rounded-full bg-card px-2.5 text-xs font-semibold text-foreground"
-              : "h-9 rounded-full px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+              ? "h-8 rounded-full bg-card px-2 text-xs font-semibold text-foreground"
+              : "h-8 rounded-full px-2 text-xs font-medium text-muted-foreground hover:text-foreground"
           }
           onClick={() => router.replace(pathname, { locale: code })}
         >

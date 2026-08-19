@@ -58,9 +58,9 @@ export default async function PersonPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold">
+      <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-xl font-semibold tracking-tight text-pretty break-words">
             {personDisplayName(record.person)}
           </h1>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -69,7 +69,7 @@ export default async function PersonPage({
           </div>
         </div>
         {canWrite ? (
-          <Button asChild className="h-11">
+          <Button asChild className="shrink-0">
             <Link href={`/people/${id}/edit`}>{t("people.edit")}</Link>
           </Button>
         ) : null}

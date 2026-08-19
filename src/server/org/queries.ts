@@ -1,7 +1,7 @@
 import { and, asc, eq, isNull, sql } from "drizzle-orm";
 
 import { orgMemberships, orgUnits, people } from "@/db/schema";
-import { getDb } from "@/lib/db";
+import { getDb, withDbRetry } from "@/lib/db";
 import {
   hasGlobalPermission,
   hasPermission,
@@ -18,26 +18,28 @@ export const listOrgUnits = async (context: AccessContext) => {
   const scoped = scopedOrgUnitIdsFor(context.grants, "org.read");
   const global = hasGlobalPermission(context.grants, "org.read");
 
-  const units = await db
-    .select({
-      id: orgUnits.id,
-      parentId: orgUnits.parentId,
-      type: orgUnits.type,
-      name: orgUnits.name,
-      slug: orgUnits.slug,
-      isActive: orgUnits.isActive,
-      meetingSchedule: orgUnits.meetingSchedule,
-      location: orgUnits.location,
-      capacity: orgUnits.capacity,
-      liveCount: sql<number>`coalesce((
+  const units = await withDbRetry(() =>
+    db
+      .select({
+        id: orgUnits.id,
+        parentId: orgUnits.parentId,
+        type: orgUnits.type,
+        name: orgUnits.name,
+        slug: orgUnits.slug,
+        isActive: orgUnits.isActive,
+        meetingSchedule: orgUnits.meetingSchedule,
+        location: orgUnits.location,
+        capacity: orgUnits.capacity,
+        liveCount: sql<number>`coalesce((
         select count(*)::int from org_memberships m
         where m.org_unit_id = ${orgUnits.id}
           and m.ended_on is null
           and m.status = 'active'
       ), 0)`,
-    })
-    .from(orgUnits)
-    .orderBy(asc(orgUnits.name));
+      })
+      .from(orgUnits)
+      .orderBy(asc(orgUnits.name)),
+  );
 
   if (global) {
     return units;

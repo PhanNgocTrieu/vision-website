@@ -12,7 +12,7 @@ export const StatCard = ({
       <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
         {title}
       </p>
-      <p className="mt-2 text-3xl font-semibold tabular-nums tracking-tight">
+            <p className="mt-2 text-2xl font-semibold tabular-nums tracking-tight">
         {value}
       </p>
     </CardContent>

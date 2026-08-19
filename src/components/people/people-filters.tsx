@@ -24,7 +24,7 @@ export const PeopleFilters = async ({
   const t = await getTranslations();
 
   return (
-    <form className="grid gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/8 md:grid-cols-4" method="get">
+    <form className="grid min-w-0 gap-2 rounded-xl bg-card p-3 ring-1 ring-foreground/8 sm:grid-cols-2 lg:grid-cols-4" method="get">
       <Input
         className="h-11"
         name="q"
@@ -55,9 +55,9 @@ export const PeopleFilters = async ({
           </option>
         ))}
       </select>
-      <div className="flex gap-2">
+      <div className="flex min-w-0 gap-2">
         <select
-          className="native-select flex-1"
+          className="native-select min-w-0 flex-1"
           name="orgUnitId"
           defaultValue={values.orgUnitId ?? ""}
         >
@@ -68,7 +68,7 @@ export const PeopleFilters = async ({
             </option>
           ))}
         </select>
-        <Button type="submit" className="h-11">
+        <Button type="submit" className="h-11 shrink-0">
           {t("people.search")}
         </Button>
       </div>

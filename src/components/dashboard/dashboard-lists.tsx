@@ -29,9 +29,9 @@ export const DashboardLists = ({
             <Link
               key={event.id}
               href={`/events/${event.id}`}
-              className="flex min-h-11 items-center rounded-lg px-2 text-sm font-medium hover:bg-muted"
+              className="flex min-h-10 min-w-0 items-center rounded-md px-2 text-sm font-medium hover:bg-muted"
             >
-              {event.name}
+              <span className="truncate">{event.name}</span>
             </Link>
           ))
         )}
@@ -49,9 +49,9 @@ export const DashboardLists = ({
             <Link
               key={task.id}
               href={`/tasks/${task.id}`}
-              className="flex min-h-11 items-center rounded-lg px-2 text-sm font-medium hover:bg-muted"
+              className="flex min-h-10 min-w-0 items-center rounded-md px-2 text-sm font-medium hover:bg-muted"
             >
-              {task.title}
+              <span className="truncate">{task.title}</span>
             </Link>
           ))
         )}

@@ -24,6 +24,7 @@
     "missions": "선교",
     "reports": "보고",
     "audit": "감사 로그",
+    "settings": "권한",
     "groups": {
       "overview": "홈",
       "community": "공동체",
@@ -36,7 +37,7 @@
     "heroBody": "하나님을 예배하고, 서로를 사랑하며, 도시를 섬기는 믿음의 가족입니다.",
     "serviceTimes": "예배 시간",
     "sunday": "주일",
-    "sundayTimes": "09:00, 11:00",
+    "sundayTimes": "15:00, 17:00",
     "weekday": "주중 모임",
     "weekdayTimes": "수요일 19:30 (예정)",
     "ctaLogin": "로그인",
@@ -58,7 +59,7 @@
   },
   "dashboard": {
     "title": "현황",
-    "welcome": "안녕하세요",
+    "welcome": "한눈에",
     "members": "성도",
     "seekers": "구도자",
     "interns": "활동 중인 인턴",
@@ -349,5 +350,38 @@
   "audit": {
     "title": "감사 로그",
     "empty": "기록된 변경이 없습니다."
+  },
+  "access": {
+    "title": "권한 정책",
+    "intro": "보기만 읽기입니다. 수정은 기록을 바꿉니다. 관리는 역할을 주고 모든 메뉴를 봅니다.",
+    "yourRoles": "내 역할",
+    "matrixTitle": "역할별 권한",
+    "matrixHelp": "보기 = 조회. 수정 = 추가·변경. 관리 = 역할 지정, 감사, 전체 접근.",
+    "module": "모듈",
+    "assignTitle": "역할 부여",
+    "chooseUser": "사용자",
+    "chooseRole": "역할",
+    "orgOptional": "부서 (부서장에게 필수)",
+    "assign": "부여",
+    "revoke": "해제",
+    "scoped": "한 부서",
+    "tiers": {
+      "view": "보기",
+      "edit": "수정",
+      "manage": "관리"
+    },
+    "levels": {
+      "view": "보기",
+      "edit": "수정",
+      "manage": "관리"
+    },
+    "roles": {
+      "super_admin": "최고 관리자",
+      "pastor": "목사",
+      "treasurer": "회계",
+      "dept_leader": "부서장",
+      "member": "성도",
+      "viewer": "열람자"
+    }
   }
 }

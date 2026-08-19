@@ -3,6 +3,11 @@ import {drizzle} from "drizzle-orm/neon-http";
 import {and, eq} from "drizzle-orm";
 
 import {
+    PERMISSION_ROWS,
+    ROLE_PERMISSION_MAP,
+    ROLE_ROWS,
+} from "../server/access-policy";
+import {
     financeAccounts,
     financeCategories,
     funds,
@@ -43,143 +48,9 @@ const statusRows = [
     ],
 ] as const;
 
-const roleRows = [
-    [
-        "super_admin", "Super admin"
-    ],
-    [
-        "pastor", "Pastor"
-    ],
-    [
-        "treasurer", "Treasurer"
-    ],
-    [
-        "dept_leader", "Department leader"
-    ],
-    [
-        "member", "Member"
-    ],
-    [
-        "viewer", "Viewer"
-    ],
-] as const;
-
-const permissionRows = [
-    [
-        "people.read", "Read people"
-    ],
-    [
-        "people.write", "Write people"
-    ],
-    [
-        "org.read", "Read organization"
-    ],
-    [
-        "org.write", "Write organization"
-    ],
-    [
-        "events.read", "Read events"
-    ],
-    [
-        "events.write", "Write events"
-    ],
-    [
-        "resources.read", "Read resources"
-    ],
-    [
-        "resources.write", "Write resources"
-    ],
-    [
-        "tasks.read", "Read tasks"
-    ],
-    [
-        "tasks.write", "Write tasks"
-    ],
-    [
-        "finance.read", "Read finance"
-    ],
-    [
-        "finance.write", "Write finance"
-    ],
-    [
-        "documents.read", "Read documents"
-    ],
-    [
-        "documents.write", "Write documents"
-    ],
-    [
-        "news.read", "Read news"
-    ],
-    [
-        "news.write", "Write news"
-    ],
-    [
-        "discipleship.read", "Read discipleship"
-    ],
-    [
-        "discipleship.write", "Write discipleship"
-    ],
-    [
-        "missions.read", "Read missions"
-    ],
-    [
-        "missions.write", "Write missions"
-    ],
-    [
-        "reports.read", "Read reports"
-    ],
-    [
-        "audit.read", "Read audit log"
-    ],
-] as const;
-
-const allPermissionCodes = permissionRows.map(([code]) => code);
-
-const leaderOps = [
-    "people.read",
-    "people.write",
-    "org.read",
-    "org.write",
-    "events.read",
-    "events.write",
-    "resources.read",
-    "resources.write",
-    "tasks.read",
-    "tasks.write",
-    "documents.read",
-    "documents.write",
-    "news.read",
-    "news.write",
-    "discipleship.read",
-    "discipleship.write",
-    "missions.read",
-    "missions.write",
-];
-
-const rolePermissionMap: Record<string, string[]> = {
-    super_admin: allPermissionCodes,
-    pastor: allPermissionCodes,
-    treasurer: [
-        "people.read",
-        "org.read",
-        "events.read",
-        "finance.read",
-        "finance.write",
-        "documents.read",
-        "news.read",
-        "reports.read",
-    ],
-    dept_leader: leaderOps,
-    member: [
-        "people.read",
-        "events.read",
-        "tasks.read",
-        "documents.read",
-        "news.read",
-        "discipleship.read",
-    ],
-    viewer: ["people.read", "events.read", "news.read"]
-};
+const roleRows = ROLE_ROWS;
+const permissionRows = PERMISSION_ROWS;
+const rolePermissionMap = ROLE_PERMISSION_MAP;
 
 const upsertByCode = async (table : typeof memberStatuses | typeof roles | typeof permissions, rows : ReadonlyArray < readonly[string, string] >,) => {
     const stored: Record<string, { id: string; code: string; label: string }> = {};

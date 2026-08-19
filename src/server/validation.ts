@@ -175,6 +175,19 @@ export const orgUnitFormSchema = z.object({
   isActive: z.boolean(),
 });
 
+export const assignRoleSchema = z.object({
+  userId: z.string().uuid(),
+  roleCode: z.enum([
+    "super_admin",
+    "pastor",
+    "treasurer",
+    "dept_leader",
+    "member",
+    "viewer",
+  ]),
+  orgUnitId: optionalText,
+});
+
 export const emptyToUndefined = (value?: string | null) => {
   const trimmed = value?.trim();
   return trimmed ? trimmed : undefined;

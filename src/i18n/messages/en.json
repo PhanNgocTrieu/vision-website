@@ -24,6 +24,7 @@
     "missions": "Missions",
     "reports": "Reports",
     "audit": "Audit",
+    "settings": "Access",
     "groups": {
       "overview": "Home",
       "community": "Community",
@@ -36,9 +37,9 @@
     "heroBody": "A family of faith — worshiping God, loving one another, and serving the city.",
     "serviceTimes": "Service times",
     "sunday": "Sunday",
-    "sundayTimes": "9:00 and 11:00",
+    "sundayTimes": "15:00 to 17:00",
     "weekday": "Midweek groups",
-    "weekdayTimes": "Wednesday 19:30 (placeholder)",
+    "weekdayTimes": "Tuesday 19:30 (placeholder)",
     "ctaLogin": "Sign in",
     "ctaLearn": "News",
     "placeholderNote": "Service times will be updated by the communications team.",
@@ -58,7 +59,7 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "welcome": "Hello",
+    "welcome": "Overview",
     "members": "Members",
     "seekers": "Seekers",
     "interns": "Active interns",
@@ -349,5 +350,38 @@
   "audit": {
     "title": "Audit log",
     "empty": "No audited changes yet."
+  },
+  "access": {
+    "title": "Access policy",
+    "intro": "View is read-only. Edit can change records. Manage assigns roles and sees every module.",
+    "yourRoles": "Your roles",
+    "matrixTitle": "Who can do what",
+    "matrixHelp": "View = see. Edit = create or change. Manage = roles, audit, and full church access.",
+    "module": "Module",
+    "assignTitle": "Assign a role",
+    "chooseUser": "User",
+    "chooseRole": "Role",
+    "orgOptional": "Department (required for dept leader)",
+    "assign": "Assign",
+    "revoke": "Remove",
+    "scoped": "one department",
+    "tiers": {
+      "view": "View",
+      "edit": "Edit",
+      "manage": "Manage"
+    },
+    "levels": {
+      "view": "View",
+      "edit": "Edit",
+      "manage": "Manage"
+    },
+    "roles": {
+      "super_admin": "Super admin",
+      "pastor": "Pastor",
+      "treasurer": "Treasurer",
+      "dept_leader": "Dept leader",
+      "member": "Member",
+      "viewer": "Viewer"
+    }
   }
 }

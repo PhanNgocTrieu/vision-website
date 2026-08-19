@@ -3,9 +3,8 @@
 import { UserButton } from "@clerk/nextjs";
 import { Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
-import { AppNav, type AppNavItem } from "@/components/app-nav";
 import { BrandMark } from "@/components/brand-mark";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Button } from "@/components/ui/button";
@@ -16,35 +15,35 @@ export const AppShell = ({
   children,
   title,
   nav,
+  mobileNav,
+  access,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   title: string;
-  nav: AppNavItem[];
+  nav: ReactNode;
+  mobileNav: ReactNode;
+  access: ReactNode;
 }) => {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
-  const items = nav.filter((item) => item.show);
 
   return (
-    <div className="flex min-h-full">
-      <aside className="hidden w-64 shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex md:flex-col">
-        <Link
-          href="/dashboard"
-          className="flex h-16 items-center gap-2.5 px-5"
-        >
+    <div className="flex min-h-full min-w-0">
+      <aside className="hidden w-56 shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground lg:flex lg:flex-col">
+        <Link href="/dashboard" className="flex h-14 items-center gap-2 px-4">
           <BrandMark />
-          <span className="font-semibold tracking-tight">{t("brand.short")}</span>
+          <span className="truncate font-semibold tracking-tight">
+            {t("brand.short")}
+          </span>
         </Link>
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          <AppNav items={items} />
-        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto">{nav}</div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between gap-3 border-b bg-card/70 px-4 backdrop-blur-md">
-          <div className="flex items-center gap-2">
+        <header className="flex h-14 min-w-0 items-center justify-between gap-2 border-b bg-card/80 px-3 backdrop-blur-md md:px-5">
+          <div className="flex min-w-0 items-center gap-2">
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
+                <Button variant="ghost" size="icon" className="lg:hidden">
                   <Menu className="size-5" />
                   <span className="sr-only">{t("app.openMenu")}</span>
                 </Button>
@@ -53,26 +52,29 @@ export const AppShell = ({
                 side="left"
                 className="w-72 bg-sidebar p-0 text-sidebar-foreground"
               >
-                <div className="flex h-16 items-center gap-2.5 px-5">
+                <div className="flex h-14 items-center gap-2 px-4">
                   <BrandMark />
-                  <span className="font-semibold">{t("brand.short")}</span>
+                  <span className="truncate font-semibold">{t("brand.short")}</span>
                 </div>
-                <AppNav items={items} onNavigate={() => setOpen(false)} />
+                <div onClick={() => setOpen(false)}>{mobileNav}</div>
               </SheetContent>
             </Sheet>
-            <p className="text-sm font-medium text-muted-foreground">{title}</p>
+            <p className="truncate text-sm font-medium text-muted-foreground">
+              {title}
+            </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2">
+            {access}
             <LocaleSwitcher />
             <UserButton
               appearance={{
-                elements: { avatarBox: "size-9 ring-1 ring-gold/40" },
+                elements: { avatarBox: "size-8 ring-1 ring-border" },
               }}
             />
           </div>
         </header>
-        <main className="flex-1 p-4 md:p-8">
-          <div className="mx-auto w-full max-w-6xl">{children}</div>
+        <main className="min-w-0 flex-1 overflow-x-hidden p-4 md:p-6">
+          <div className="mx-auto w-full min-w-0 max-w-6xl">{children}</div>
         </main>
       </div>
     </div>

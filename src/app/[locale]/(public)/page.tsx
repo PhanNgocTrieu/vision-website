@@ -10,15 +10,15 @@ export default async function HomePage() {
   return (
     <div>
       <section className="border-b border-border/70">
-        <div className="mx-auto grid max-w-5xl gap-10 px-4 py-16 md:grid-cols-[1.15fr_0.85fr] md:items-center md:py-24">
-          <div className="space-y-6">
+        <div className="mx-auto grid min-w-0 max-w-5xl gap-10 px-4 py-12 md:grid-cols-[1.15fr_0.85fr] md:items-center md:py-20">
+          <div className="min-w-0 space-y-5">
             <p className="text-xs font-medium tracking-[0.22em] text-primary uppercase">
               {t("brand.short")}
             </p>
-            <h1 className="text-4xl font-semibold text-balance md:text-5xl">
+            <h1 className="text-3xl font-semibold tracking-tight text-pretty md:text-5xl">
               {t("public.heroTitle")}
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground md:text-lg">
               {t("public.heroBody")}
             </p>
             <div className="flex flex-wrap gap-3">
