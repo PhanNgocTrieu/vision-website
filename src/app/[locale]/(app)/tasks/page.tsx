@@ -1,9 +1,11 @@
 import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
+import { PageHeader } from "@/components/page-header";
 import { PermissionEmpty } from "@/components/permission-empty";
 import { TaskForm } from "@/components/tasks/task-forms";
 import { Button } from "@/components/ui/button";
+import { SurfaceList, SurfaceRow } from "@/components/surface-list";
 import { Link } from "@/i18n/navigation";
 import { isDatabaseConfigured } from "@/lib/db";
 import { listOrgUnits } from "@/server/org/queries";
@@ -38,7 +40,11 @@ export default async function TasksPage({
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{t("tasks.title")}</h1>
+      <PageHeader
+        title={t("tasks.title")}
+        guideHref="/help#tasks"
+        guideLabel={t("help.open")}
+      />
       <div className="flex flex-wrap gap-2">
         {(["all", "mine", "overdue"] as const).map((value) => (
           <Button key={value} asChild variant={filter === value ? "default" : "outline"} className="h-11">
@@ -58,16 +64,20 @@ export default async function TasksPage({
       {rows.length === 0 ? (
         <EmptyState message={t("tasks.empty")} />
       ) : (
-        <div className="space-y-2">
+        <SurfaceList>
           {rows.map((row) => (
-            <Link key={row.id} href={`/tasks/${row.id}`} className="block rounded-lg border p-4">
-              <p className="font-medium">{row.title}</p>
-              <p className="text-sm text-muted-foreground">
-                {row.dueOn} · {t(`taskStatuses.${row.status}`)} · {row.progressPercent}%
-              </p>
+            <Link key={row.id} href={`/tasks/${row.id}`} className="block">
+              <SurfaceRow>
+                <div className="min-w-0">
+                  <p className="truncate font-medium">{row.title}</p>
+                  <p className="truncate text-sm text-muted-foreground">
+                    {row.dueOn} · {t(`taskStatuses.${row.status}`)} · {row.progressPercent}%
+                  </p>
+                </div>
+              </SurfaceRow>
             </Link>
           ))}
-        </div>
+        </SurfaceList>
       )}
     </div>
   );

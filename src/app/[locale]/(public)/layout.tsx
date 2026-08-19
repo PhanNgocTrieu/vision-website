@@ -12,9 +12,9 @@ export default async function PublicLayout({
   return (
     <div className="flex min-h-full flex-col">
       <PublicHeader />
-      <main className="flex-1">{children}</main>
-      <footer className="border-t py-8">
-        <p className="mx-auto max-w-5xl px-4 text-center text-sm text-muted-foreground">
+      <main className="page-enter flex-1">{children}</main>
+      <footer className="border-t border-border/70 py-10">
+        <p className="mx-auto max-w-5xl px-4 text-center text-sm text-pretty text-muted-foreground">
           {t("public.footerNote")}
         </p>
       </footer>

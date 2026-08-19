@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 
+import { FormActions, FormCard, FormRow } from "@/components/form-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -32,8 +33,8 @@ export const JourneyForm = ({
   const router = useRouter();
 
   return (
-    <form
-      className="grid gap-3 rounded-lg border p-4"
+    <FormCard
+      title={t("people.addJourney")}
       action={async (formData) => {
         await addJourneyEntry({
           personId,
@@ -46,32 +47,33 @@ export const JourneyForm = ({
         router.refresh();
       }}
     >
-      <p className="font-medium">{t("people.addJourney")}</p>
-      <Label>
-        {t("people.occurredOn")}
-        <Input className="mt-1 h-11" type="date" name="occurredOn" required />
-      </Label>
-      <Label>
-        {t("people.journeyType")}
-        <select className="mt-1 native-select" name="entryType">
-          {types.map((type) => (
-            <option key={type} value={type}>
-              {t(`journeyTypes.${type}`)}
-            </option>
-          ))}
-        </select>
-      </Label>
+      <FormRow>
+        <Label>
+          {t("people.occurredOn")}
+          <Input type="date" name="occurredOn" required />
+        </Label>
+        <Label>
+          {t("people.journeyType")}
+          <select className="native-select" name="entryType">
+            {types.map((type) => (
+              <option key={type} value={type}>
+                {t(`journeyTypes.${type}`)}
+              </option>
+            ))}
+          </select>
+        </Label>
+      </FormRow>
       <Label>
         {t("people.journeyTitle")}
-        <Input className="mt-1 h-11" name="title" required />
+        <Input name="title" required />
       </Label>
       <Label>
         {t("people.journeyBody")}
-        <Textarea className="mt-1" name="body" />
+        <Textarea name="body" />
       </Label>
       <Label>
         {t("people.orgUnit")}
-        <select className="mt-1 native-select" name="orgUnitId">
+        <select className="native-select" name="orgUnitId">
           <option value="">{t("org.none")}</option>
           {orgUnits.map((unit) => (
             <option key={unit.id} value={unit.id}>
@@ -80,9 +82,9 @@ export const JourneyForm = ({
           ))}
         </select>
       </Label>
-      <Button type="submit" className="h-11 w-fit">
-        {t("people.save")}
-      </Button>
-    </form>
+      <FormActions>
+        <Button type="submit">{t("people.save")}</Button>
+      </FormActions>
+    </FormCard>
   );
 };

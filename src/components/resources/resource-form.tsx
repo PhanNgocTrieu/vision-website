@@ -3,6 +3,7 @@
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
+import { FormActions, FormCard, FormCheck } from "@/components/form-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,8 +14,8 @@ export const ResourceForm = () => {
   const router = useRouter();
 
   return (
-    <form
-      className="grid max-w-xl gap-3 rounded-lg border p-4"
+    <FormCard
+      title={t("resources.new")}
       action={async (formData) => {
         await createResource({
           name: String(formData.get("name") ?? ""),
@@ -25,14 +26,13 @@ export const ResourceForm = () => {
         router.refresh();
       }}
     >
-      <p className="font-medium">{t("resources.new")}</p>
       <Label>
         {t("resources.name")}
-        <Input className="mt-1 h-11" name="name" required />
+        <Input name="name" required />
       </Label>
       <Label>
         {t("resources.type")}
-        <select className="mt-1 native-select" name="type">
+        <select className="native-select" name="type">
           <option value="room">{t("resourceTypes.room")}</option>
           <option value="vehicle">{t("resourceTypes.vehicle")}</option>
           <option value="equipment">{t("resourceTypes.equipment")}</option>
@@ -40,15 +40,14 @@ export const ResourceForm = () => {
       </Label>
       <Label>
         {t("resources.capacity")}
-        <Input className="mt-1 h-11" name="capacity" type="number" min={1} />
+        <Input name="capacity" type="number" min={1} />
       </Label>
-      <Label className="flex items-center gap-2">
-        <input type="checkbox" name="isActive" defaultChecked />
+      <FormCheck name="isActive" defaultChecked>
         {t("org.active")}
-      </Label>
-      <Button type="submit" className="h-11 w-fit">
-        {t("people.save")}
-      </Button>
-    </form>
+      </FormCheck>
+      <FormActions>
+        <Button type="submit">{t("people.save")}</Button>
+      </FormActions>
+    </FormCard>
   );
 };

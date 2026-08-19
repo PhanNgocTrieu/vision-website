@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
+import { PageHeader } from "@/components/page-header";
 import { PermissionEmpty } from "@/components/permission-empty";
+import { SurfaceList, SurfaceRow } from "@/components/surface-list";
 import { isDatabaseConfigured } from "@/lib/db";
 import { listAuditLogs } from "@/server/reports/queries";
 import { hasPermission } from "@/server/rbac";
@@ -20,17 +22,23 @@ export default async function AuditPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{t("audit.title")}</h1>
+      <PageHeader
+        title={t("audit.title")}
+        guideHref="/help#audit"
+        guideLabel={t("help.open")}
+      />
       {rows.length === 0 ? (
         <EmptyState message={t("audit.empty")} />
       ) : (
-        <div className="space-y-2">
+        <SurfaceList>
           {rows.map((row) => (
-            <p key={row.id} className="rounded-md border p-3 text-sm">
-              {row.createdAt.toISOString()} · {row.action} · {row.entityType} · {row.entityId}
-            </p>
+            <SurfaceRow key={row.id}>
+              <p className="min-w-0 truncate text-sm">
+                {row.createdAt.toISOString()} · {row.action} · {row.entityType} · {row.entityId}
+              </p>
+            </SurfaceRow>
           ))}
-        </div>
+        </SurfaceList>
       )}
     </div>
   );

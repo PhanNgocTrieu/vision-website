@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 
 import { AnnouncementForm } from "@/components/documents/content-forms";
 import { EmptyState } from "@/components/empty-state";
+import { PageHeader } from "@/components/page-header";
 import { PermissionEmpty } from "@/components/permission-empty";
+import { SurfaceList, SurfaceRow } from "@/components/surface-list";
 import { isDatabaseConfigured } from "@/lib/db";
 import { listAnnouncements } from "@/server/news/queries";
 import { listOrgUnits } from "@/server/org/queries";
@@ -31,21 +33,29 @@ export default async function AnnouncementsPage({
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{t("news.manage")}</h1>
+      <PageHeader
+        title={t("news.manage")}
+        guideHref="/help#news"
+        guideLabel={t("help.open")}
+      />
       {canWrite ? (
         <AnnouncementForm orgUnits={units.map((unit) => ({ id: unit.id, name: unit.name }))} />
       ) : null}
       {rows.length === 0 ? (
         <EmptyState message={t("news.empty")} />
       ) : (
-        <div className="space-y-3">
+        <SurfaceList>
           {rows.map((row) => (
-            <article key={row.id} className="rounded-lg border p-4">
-              <h2 className="font-medium">{row.title}</h2>
-              <p className="text-sm text-muted-foreground">{row.body}</p>
+            <article key={row.id}>
+              <SurfaceRow className="flex-col items-start">
+                <h2 className="truncate font-medium">{row.title}</h2>
+                <p className="line-clamp-3 text-sm text-pretty text-muted-foreground">
+                  {row.body}
+                </p>
+              </SurfaceRow>
             </article>
           ))}
-        </div>
+        </SurfaceList>
       )}
     </div>
   );

@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
+import { PageHeader } from "@/components/page-header";
 import { PermissionEmpty } from "@/components/permission-empty";
 import { ResourceForm } from "@/components/resources/resource-form";
 import {
@@ -30,7 +31,11 @@ export default async function ResourcesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{t("resources.title")}</h1>
+      <PageHeader
+        title={t("resources.title")}
+        guideHref="/help#resources"
+        guideLabel={t("help.open")}
+      />
       {canWrite ? <ResourceForm /> : null}
       {rows.length === 0 ? (
         <EmptyState message={t("resources.empty")} />

@@ -1,3 +1,4 @@
+import { Calendar, ClipboardList, GraduationCap, Users, UserRoundSearch } from "lucide-react";
 import { eq } from "drizzle-orm";
 import { getTranslations } from "next-intl/server";
 
@@ -62,13 +63,18 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader title={t("dashboard.title")} description={t("dashboard.welcome")} />
+      <PageHeader
+        title={t("dashboard.title")}
+        description={t("dashboard.welcome")}
+        guideHref="/help"
+        guideLabel={t("help.open")}
+      />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <StatCard title={t("dashboard.members")} value={counts.members} />
-        <StatCard title={t("dashboard.seekers")} value={counts.seekers} />
-        <StatCard title={t("dashboard.interns")} value={counts.interns} />
-        <StatCard title={t("dashboard.events")} value={eventCount} />
-        <StatCard title={t("dashboard.tasks")} value={taskCount} />
+        <StatCard title={t("dashboard.members")} value={counts.members} icon={Users} delay={0} />
+        <StatCard title={t("dashboard.seekers")} value={counts.seekers} icon={UserRoundSearch} delay={60} />
+        <StatCard title={t("dashboard.interns")} value={counts.interns} icon={GraduationCap} delay={120} />
+        <StatCard title={t("dashboard.events")} value={eventCount} icon={Calendar} delay={180} />
+        <StatCard title={t("dashboard.tasks")} value={taskCount} icon={ClipboardList} delay={240} />
       </div>
       <DashboardLists
         eventsTitle={t("dashboard.myEvents")}

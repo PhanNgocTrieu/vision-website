@@ -2,12 +2,11 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
 import { useForm } from "react-hook-form";
 
+import { FormActions, FormCard, FormField, FormRow } from "@/components/form-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { personFormSchema, type PersonFormValues } from "@/server/validation";
 
@@ -53,44 +52,43 @@ export const PersonForm = ({
   });
 
   return (
-    <form
-      className="grid max-w-2xl gap-4"
+    <FormCard
       onSubmit={form.handleSubmit(async (values) => {
         await onSubmit(values);
       })}
     >
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t("people.familyName")}>
-          <Input className="h-11" {...form.register("familyName")} />
-        </Field>
-        <Field label={t("people.givenName")}>
-          <Input className="h-11" {...form.register("givenName")} />
-        </Field>
-      </div>
-      <Field label={t("people.preferredName")}>
-        <Input className="h-11" {...form.register("preferredName")} />
-      </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t("people.phone")}>
-          <Input className="h-11" {...form.register("phone")} />
-        </Field>
-        <Field label={t("people.email")}>
-          <Input className="h-11" type="email" {...form.register("email")} />
-        </Field>
-      </div>
-      <Field label={t("people.address")}>
-        <Input className="h-11" {...form.register("address")} />
-      </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t("people.birthday")}>
-          <Input className="h-11" type="date" {...form.register("birthday")} />
-        </Field>
-        <Field label={t("people.gender")}>
-          <Input className="h-11" {...form.register("gender")} />
-        </Field>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t("people.classification")}>
+      <FormRow>
+        <FormField label={t("people.familyName")}>
+          <Input {...form.register("familyName")} />
+        </FormField>
+        <FormField label={t("people.givenName")}>
+          <Input {...form.register("givenName")} />
+        </FormField>
+      </FormRow>
+      <FormField label={t("people.preferredName")}>
+        <Input {...form.register("preferredName")} />
+      </FormField>
+      <FormRow>
+        <FormField label={t("people.phone")}>
+          <Input {...form.register("phone")} />
+        </FormField>
+        <FormField label={t("people.email")}>
+          <Input type="email" {...form.register("email")} />
+        </FormField>
+      </FormRow>
+      <FormField label={t("people.address")}>
+        <Input {...form.register("address")} />
+      </FormField>
+      <FormRow>
+        <FormField label={t("people.birthday")}>
+          <Input type="date" {...form.register("birthday")} />
+        </FormField>
+        <FormField label={t("people.gender")}>
+          <Input {...form.register("gender")} />
+        </FormField>
+      </FormRow>
+      <FormRow>
+        <FormField label={t("people.classification")}>
           <select className="native-select" {...form.register("classification")}>
             {classifications.map((value) => (
               <option key={value} value={value}>
@@ -98,8 +96,8 @@ export const PersonForm = ({
               </option>
             ))}
           </select>
-        </Field>
-        <Field label={t("people.status")}>
+        </FormField>
+        <FormField label={t("people.status")}>
           <select className="native-select" {...form.register("currentStatusId")}>
             <option value="">{t("people.all")}</option>
             {statuses.map((status) => (
@@ -108,37 +106,26 @@ export const PersonForm = ({
               </option>
             ))}
           </select>
-        </Field>
-      </div>
-      <Field label={t("people.locale")}>
+        </FormField>
+      </FormRow>
+      <FormField label={t("people.locale")}>
         <select className="native-select" {...form.register("preferredLocale")}>
           <option value="vi">Tiếng Việt</option>
           <option value="en">English</option>
           <option value="ko">한국어</option>
         </select>
-      </Field>
-      <Field label={t("people.statusReason")}>
-        <Input className="h-11" {...form.register("statusReason")} />
-      </Field>
-      <Field label={t("people.notes")}>
+      </FormField>
+      <FormField label={t("people.statusReason")}>
+        <Input {...form.register("statusReason")} />
+      </FormField>
+      <FormField label={t("people.notes")}>
         <Textarea {...form.register("notes")} />
-      </Field>
-      <Button type="submit" className="h-11 w-fit" disabled={form.formState.isSubmitting}>
-        {t("people.save")}
-      </Button>
-    </form>
+      </FormField>
+      <FormActions>
+        <Button type="submit" disabled={form.formState.isSubmitting}>
+          {t("people.save")}
+        </Button>
+      </FormActions>
+    </FormCard>
   );
 };
-
-const Field = ({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) => (
-  <div className="grid gap-2">
-    <Label>{label}</Label>
-    {children}
-  </div>
-);

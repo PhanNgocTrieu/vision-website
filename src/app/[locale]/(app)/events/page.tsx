@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
 import { MonthCalendar } from "@/components/events/month-calendar";
+import { PageHeader } from "@/components/page-header";
 import { PermissionEmpty } from "@/components/permission-empty";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -35,14 +36,18 @@ export default async function EventsPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">{t("events.title")}</h1>
-        {canWrite ? (
-          <Button asChild className="h-11">
-            <Link href="/events/new">{t("events.new")}</Link>
-          </Button>
-        ) : null}
-      </div>
+      <PageHeader
+        title={t("events.title")}
+        guideHref="/help#events"
+        guideLabel={t("help.open")}
+        actions={
+          canWrite ? (
+            <Button asChild>
+              <Link href="/events/new">{t("events.new")}</Link>
+            </Button>
+          ) : null
+        }
+      />
       <div className="flex items-center gap-3">
         <Button asChild variant="outline" className="h-11">
           <Link href={`/events?year=${prev.year}&month=${prev.month}`}>{t("events.prev")}</Link>

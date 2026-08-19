@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
 import { CampaignForm } from "@/components/missions/mission-forms";
+import { PageHeader } from "@/components/page-header";
 import { PermissionEmpty } from "@/components/permission-empty";
+import { SurfaceList, SurfaceRow } from "@/components/surface-list";
 import { Link } from "@/i18n/navigation";
 import { isDatabaseConfigured } from "@/lib/db";
 import { listCampaigns } from "@/server/missions/queries";
@@ -27,21 +29,29 @@ export default async function MissionsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{t("missions.title")}</h1>
+      <PageHeader
+        title={t("missions.title")}
+        guideHref="/help#missions"
+        guideLabel={t("help.open")}
+      />
       {canWrite ? (
         <CampaignForm orgUnits={units.map((unit) => ({ id: unit.id, name: unit.name }))} />
       ) : null}
       {campaigns.length === 0 ? (
         <EmptyState message={t("missions.empty")} />
       ) : (
-        <div className="space-y-2">
+        <SurfaceList>
           {campaigns.map((campaign) => (
-            <Link key={campaign.id} href={`/missions/${campaign.id}`} className="block rounded-lg border p-4">
-              <p className="font-medium">{campaign.name}</p>
-              <p className="text-sm text-muted-foreground">{campaign.location}</p>
+            <Link key={campaign.id} href={`/missions/${campaign.id}`} className="block">
+              <SurfaceRow>
+                <div className="min-w-0">
+                  <p className="truncate font-medium">{campaign.name}</p>
+                  <p className="truncate text-sm text-muted-foreground">{campaign.location}</p>
+                </div>
+              </SurfaceRow>
             </Link>
           ))}
-        </div>
+        </SurfaceList>
       )}
     </div>
   );

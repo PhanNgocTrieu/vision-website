@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Public church site and church management",
     start_url: "/",
     display: "standalone",
-    background_color: "#faf8f5",
-    theme_color: "#1e3a5f",
+    background_color: "#f7f7fb",
+    theme_color: "#4f46e5",
     lang: "vi",
     icons: [
       {

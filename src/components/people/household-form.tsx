@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 
+import { FormActions, FormCard } from "@/components/form-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,8 +14,8 @@ export const HouseholdForm = ({ personId }: { personId: string }) => {
   const router = useRouter();
 
   return (
-    <form
-      className="grid gap-3 rounded-lg border p-4"
+    <FormCard
+      title={t("people.addHousehold")}
       action={async (formData) => {
         await addHouseholdForPerson({
           personId,
@@ -25,27 +26,26 @@ export const HouseholdForm = ({ personId }: { personId: string }) => {
         router.refresh();
       }}
     >
-      <p className="font-medium">{t("people.addHousehold")}</p>
       <Label>
         {t("people.householdName")}
-        <Input className="mt-1 h-11" name="name" required />
+        <Input name="name" required />
       </Label>
       <Label>
         {t("people.address")}
-        <Input className="mt-1 h-11" name="address" />
+        <Input name="address" />
       </Label>
       <Label>
         {t("people.relationship")}
-        <select className="mt-1 native-select" name="relationship">
+        <select className="native-select" name="relationship">
           <option value="head">{t("relationships.head")}</option>
           <option value="spouse">{t("relationships.spouse")}</option>
           <option value="child">{t("relationships.child")}</option>
           <option value="other">{t("relationships.other")}</option>
         </select>
       </Label>
-      <Button type="submit" className="h-11 w-fit">
-        {t("people.save")}
-      </Button>
-    </form>
+      <FormActions>
+        <Button type="submit">{t("people.save")}</Button>
+      </FormActions>
+    </FormCard>
   );
 };

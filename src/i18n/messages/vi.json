@@ -25,6 +25,8 @@
     "reports": "Báo cáo",
     "audit": "Nhật ký",
     "settings": "Quyền",
+    "guide": "Hướng dẫn",
+    "help": "Cách dùng",
     "groups": {
       "overview": "Trang chính",
       "community": "Cộng đồng",
@@ -42,11 +44,26 @@
     "weekdayTimes": "Thứ Ba 19:30 (sẽ cập nhật)",
     "ctaLogin": "Đăng nhập",
     "ctaLearn": "Tin tức",
+    "ctaGuide": "Cách dùng trang này",
     "placeholderNote": "Thông tin giờ lễ sẽ được cập nhật bởi ban truyền thông.",
     "visitEyebrow": "Thăm viếng",
     "visitTitle": "Đến thờ phượng cùng chúng tôi",
     "visitBody": "Mọi người đều được chào đón — tín hữu, khách, và người đang tìm hiểu đức tin.",
-    "footerNote": "Hội Thánh Vision — thờ phượng, yêu thương, phục vụ."
+    "footerNote": "Hội Thánh Vision — thờ phượng, yêu thương, phục vụ.",
+    "features": {
+      "worship": {
+        "title": "Thờ phượng",
+        "body": "Buổi nhóm Chúa Nhật đơn giản, ấm áp, và mở cho mọi khách."
+      },
+      "community": {
+        "title": "Cộng đồng",
+        "body": "Nhóm nhỏ giữa tuần giúp mọi người thuộc về, cầu nguyện, và lớn lên cùng nhau."
+      },
+      "serve": {
+        "title": "Phục vụ",
+        "body": "Ban chấp sự và tình nguyện viên dùng một không gian chung để phục vụ."
+      }
+    }
   },
   "auth": {
     "signInTitle": "Đăng nhập",
@@ -57,12 +74,17 @@
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu"
   },
+  "theme": {
+    "toggle": "Đổi giao diện sáng / tối",
+    "light": "Nền sáng",
+    "dark": "Nền tối"
+  },
   "dashboard": {
     "title": "Tổng quan",
     "welcome": "Tổng quan",
     "members": "Tín hữu",
     "seekers": "Người tìm hiểu",
-    "interns": "Thực tập sinh đang hoạt động",
+    "interns": "Thực tập sinh",
     "events": "Sự kiện",
     "tasks": "Công việc",
     "emptyHint": "Số liệu lấy từ truy vấn — chưa có dữ liệu thì hiển thị 0.",
@@ -382,6 +404,87 @@
       "dept_leader": "Trưởng ban",
       "member": "Thành viên",
       "viewer": "Chỉ xem"
+    }
+  },
+  "guide": {
+    "title": "Cách dùng website",
+    "intro": "Hướng dẫn ngắn cho khách, tín hữu, và người mới ghé thăm Hội Thánh Vision.",
+    "welcome": {
+      "title": "Trang chào đón",
+      "body": "Trang chủ giới thiệu hội thánh, giờ thờ phượng, và cách đến nhóm. Xem Tin tức để cập nhật. Chỉ đăng nhập khi ban chấp sự đã cấp tài khoản."
+    },
+    "news": {
+      "title": "Tin tức",
+      "body": "Thông báo và tài liệu công khai nằm ở trang Tin tức. Không cần đăng nhập để xem."
+    },
+    "signin": {
+      "title": "Đăng nhập",
+      "body": "Đăng ký công khai đang đóng. Nếu bạn phục vụ trong ban ngành, nhờ ban chấp sự mời tài khoản, rồi quay lại Đăng nhập."
+    },
+    "languages": {
+      "title": "Ngôn ngữ",
+      "body": "Chọn VI, EN hoặc KO trên thanh trên. Tên người giữ nguyên như đã nhập; chỉ giao diện đổi ngôn ngữ."
+    }
+  },
+  "help": {
+    "title": "Cách dùng quản lý hội thánh",
+    "intro": "Mỗi mục bên dưới giải thích dùng để làm gì và nên bắt đầu từ đâu. Mở trang, rồi làm theo các nút trên chính trang đó.",
+    "open": "Cách dùng trang này",
+    "dashboard": {
+      "title": "Tổng quan",
+      "body": "Bắt đầu tại đây. Các số liệu gồm tín hữu, người tìm hiểu, thực tập sinh, sự kiện và công việc. Mở Sự kiện của tôi và Công việc của tôi để xem phần được giao."
+    },
+    "people": {
+      "title": "Thành viên",
+      "body": "Tìm theo tên hoặc điện thoại, rồi lọc theo phân loại, tình trạng hoặc ban ngành. Chỉ thêm người khi bạn có quyền sửa. Hồ sơ của chính bạn thường chỉ được xem."
+    },
+    "org": {
+      "title": "Ban ngành",
+      "body": "Ban, ngành, nhóm, lớp và đội truyền giáo nằm ở đây. Mở một đơn vị để xem danh sách và hạn thực tập."
+    },
+    "events": {
+      "title": "Sự kiện",
+      "body": "Dùng lịch tháng để xem. Tạo sự kiện, xuất bản, rồi nhận đăng ký và điểm danh ngay trên trang sự kiện."
+    },
+    "resources": {
+      "title": "Phòng / xe",
+      "body": "Phòng, xe và thiết bị được đặt từ sự kiện. Nếu trùng giờ, hãy chọn khung khác."
+    },
+    "tasks": {
+      "title": "Công việc",
+      "body": "Lọc Tất cả, Của tôi hoặc Quá hạn. Mở công việc để cập nhật trạng thái, checklist và người nhận."
+    },
+    "finance": {
+      "title": "Tài chính",
+      "body": "Ghi thu chi kèm quỹ, hình thức và ngày. Xuất Excel hoặc mở báo cáo tháng khi cần tổng."
+    },
+    "documents": {
+      "title": "Tài liệu",
+      "body": "Tải tệp cho công chúng, tín hữu hoặc lãnh đạo. Tệp công khai cũng có thể hiện trên trang Tin tức."
+    },
+    "news": {
+      "title": "Thông báo",
+      "body": "Đăng tin bằng tiếng Việt, Anh và Hàn. Xuất bản khi nội dung sẵn sàng lên trang công khai."
+    },
+    "discipleship": {
+      "title": "Môn đồ hóa",
+      "body": "Tạo lộ trình, thêm buổi học, rồi ghi danh và đánh dấu tiến độ trên trang lộ trình."
+    },
+    "missions": {
+      "title": "Truyền giáo",
+      "body": "Mở chiến dịch để thêm liên hệ và hoạt động. Giữ địa điểm và mục tiêu ngắn để danh sách dễ đọc."
+    },
+    "reports": {
+      "title": "Báo cáo",
+      "body": "Tóm tắt theo tình trạng, ban ngành, điểm danh, việc quá hạn và tài chính. In hoặc xuất khi cần."
+    },
+    "audit": {
+      "title": "Nhật ký",
+      "body": "Nhật ký chỉ đọc các thay đổi quan trọng. Dùng để xác nhận ai đã sửa, không dùng để sửa dữ liệu."
+    },
+    "settings": {
+      "title": "Quyền",
+      "body": "Xem vai trò của bạn trước. Người có quyền quản trị mới gán hoặc gỡ vai trò. Xem, Sửa, Quản trị là mức quyền, không phải chức danh."
     }
   }
 }

@@ -14,6 +14,7 @@ export const AppSidebarNav = async () => {
   const grants = context?.grants ?? [];
   const items: AppNavItem[] = [
     { href: "/dashboard", labelKey: "dashboard", show: true },
+    { href: "/help", labelKey: "help", show: true },
     {
       href: "/people",
       labelKey: "people",

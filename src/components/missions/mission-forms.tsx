@@ -3,8 +3,10 @@
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
+import { FormActions, FormCard, FormRow } from "@/components/form-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { addOutreachActivity, addOutreachContact, createCampaign } from "@/server/missions/actions";
 
@@ -16,8 +18,8 @@ export const CampaignForm = ({
   const t = useTranslations();
   const router = useRouter();
   return (
-    <form
-      className="grid max-w-xl gap-3 rounded-lg border p-4"
+    <FormCard
+      title={t("missions.new")}
       action={async (formData) => {
         const result = await createCampaign({
           name: String(formData.get("name") ?? ""),
@@ -30,24 +32,45 @@ export const CampaignForm = ({
         router.push(`/missions/${result.id}`);
       }}
     >
-      <p className="font-medium">{t("missions.new")}</p>
-      <Input className="h-11" name="name" placeholder={t("missions.name")} required />
-      <Input className="h-11" name="location" placeholder={t("org.location")} />
-      <Input className="h-11" type="date" name="startsOn" />
-      <Input className="h-11" type="date" name="endsOn" />
-      <Textarea name="goal" placeholder={t("missions.goal")} />
-      <select className="native-select" name="orgUnitId">
-        <option value="">{t("org.none")}</option>
-        {orgUnits.map((unit) => (
-          <option key={unit.id} value={unit.id}>
-            {unit.name}
-          </option>
-        ))}
-      </select>
-      <Button type="submit" className="h-11 w-fit">
-        {t("people.save")}
-      </Button>
-    </form>
+      <Label>
+        {t("missions.name")}
+        <Input name="name" required />
+      </Label>
+      <FormRow>
+        <Label>
+          {t("org.location")}
+          <Input name="location" />
+        </Label>
+        <Label>
+          {t("org.title")}
+          <select className="native-select" name="orgUnitId">
+            <option value="">{t("org.none")}</option>
+            {orgUnits.map((unit) => (
+              <option key={unit.id} value={unit.id}>
+                {unit.name}
+              </option>
+            ))}
+          </select>
+        </Label>
+      </FormRow>
+      <FormRow>
+        <Label>
+          {t("people.startedOn")}
+          <Input type="date" name="startsOn" />
+        </Label>
+        <Label>
+          {t("people.endedOn")}
+          <Input type="date" name="endsOn" />
+        </Label>
+      </FormRow>
+      <Label>
+        {t("missions.goal")}
+        <Textarea name="goal" />
+      </Label>
+      <FormActions>
+        <Button type="submit">{t("people.save")}</Button>
+      </FormActions>
+    </FormCard>
   );
 };
 
@@ -55,8 +78,8 @@ export const ContactForm = ({ campaignId }: { campaignId: string }) => {
   const t = useTranslations();
   const router = useRouter();
   return (
-    <form
-      className="grid gap-3 rounded-lg border p-4"
+    <FormCard
+      title={t("missions.addContact")}
       action={async (formData) => {
         await addOutreachContact({
           campaignId,
@@ -73,13 +96,23 @@ export const ContactForm = ({ campaignId }: { campaignId: string }) => {
         router.refresh();
       }}
     >
-      <p className="font-medium">{t("missions.addContact")}</p>
-      <Input className="h-11" name="displayName" required />
-      <Input className="h-11" name="phone" />
-      <Input className="h-11" name="source" placeholder="zalo / visit / call" />
-      <Button type="submit" className="h-11 w-fit">
-        {t("people.save")}
-      </Button>
-    </form>
+      <Label>
+        {t("people.preferredName")}
+        <Input name="displayName" required />
+      </Label>
+      <FormRow>
+        <Label>
+          {t("people.phone")}
+          <Input name="phone" />
+        </Label>
+        <Label>
+          {t("missions.contacts")}
+          <Input name="source" placeholder="zalo / visit / call" />
+        </Label>
+      </FormRow>
+      <FormActions>
+        <Button type="submit">{t("people.save")}</Button>
+      </FormActions>
+    </FormCard>
   );
 };

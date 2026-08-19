@@ -2,8 +2,10 @@ import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
 import { ExcelDownloadButton } from "@/components/excel-download-button";
+import { PageHeader } from "@/components/page-header";
 import { PermissionEmpty } from "@/components/permission-empty";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { isDatabaseConfigured } from "@/lib/db";
 import { formatVnd } from "@/server/domain";
@@ -29,65 +31,108 @@ export default async function ReportsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">{t("reports.title")}</h1>
-        <div className="flex gap-2">
-          <ExcelDownloadButton
-            label={t("finance.excel")}
-            filename="reports.xlsx"
-            load={downloadReportsExcel}
-          />
-          <Button asChild variant="outline" className="h-11">
-            <Link href="/reports/print">{t("reports.pdf")}</Link>
-          </Button>
-        </div>
+      <PageHeader
+        title={t("reports.title")}
+        guideHref="/help#reports"
+        guideLabel={t("help.open")}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <ExcelDownloadButton
+              label={t("finance.excel")}
+              filename="reports.xlsx"
+              load={downloadReportsExcel}
+            />
+            <Button asChild variant="outline">
+              <Link href="/reports/print">{t("reports.pdf")}</Link>
+            </Button>
+          </div>
+        }
+      />
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card className="border-none">
+          <CardHeader>
+            <CardTitle>{t("reports.byStatus")}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-1">
+            {bundle.byStatus.map((row) => (
+              <p key={row.label} className="truncate text-sm">
+                {row.label ?? t("people.all")}: {row.count}
+              </p>
+            ))}
+          </CardContent>
+        </Card>
+        <Card className="border-none">
+          <CardHeader>
+            <CardTitle>{t("reports.byUnit")}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-1">
+            {bundle.byUnit.map((row) => (
+              <p key={row.name} className="truncate text-sm">
+                {row.name}: {row.count}
+              </p>
+            ))}
+          </CardContent>
+        </Card>
+        <Card className="border-none">
+          <CardHeader>
+            <CardTitle>{t("reports.interns")}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-1">
+            {bundle.internEnds.map((row) => (
+              <p key={row.personId} className="truncate text-sm">
+                {personDisplayName(row)} · {row.orgUnitName} · {row.internshipEndsOn}
+              </p>
+            ))}
+          </CardContent>
+        </Card>
+        <Card className="border-none">
+          <CardHeader>
+            <CardTitle>{t("reports.attendance")}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-1">
+            {bundle.attendance.map((row) => (
+              <p key={row.eventName} className="truncate text-sm">
+                {row.eventName}: {row.attended}/{row.registered}
+              </p>
+            ))}
+          </CardContent>
+        </Card>
+        <Card className="border-none">
+          <CardHeader>
+            <CardTitle>{t("reports.overdue")}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-1">
+            {bundle.overdue.map((row) => (
+              <p key={row.id} className="truncate text-sm">
+                {row.title} · {row.dueOn}
+              </p>
+            ))}
+          </CardContent>
+        </Card>
+        <Card className="border-none">
+          <CardHeader>
+            <CardTitle>{t("reports.finance")}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="whitespace-nowrap text-sm">
+              {t("finance.net")}: {formatVnd(bundle.finance.net)}
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="border-none md:col-span-2">
+          <CardHeader>
+            <CardTitle>{t("reports.tracks")}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-1">
+            {bundle.tracks.map((row) => (
+              <p key={row.name} className="truncate text-sm">
+                {row.name}: {row.completed} {t("discipleship.completed")} / {row.active}{" "}
+                {t("discipleship.active")}
+              </p>
+            ))}
+          </CardContent>
+        </Card>
       </div>
-      <section>
-        <h2 className="mb-2 font-medium">{t("reports.byStatus")}</h2>
-        {bundle.byStatus.map((row) => (
-          <p key={row.label}>{row.label ?? t("people.all")}: {row.count}</p>
-        ))}
-      </section>
-      <section>
-        <h2 className="mb-2 font-medium">{t("reports.byUnit")}</h2>
-        {bundle.byUnit.map((row) => (
-          <p key={row.name}>{row.name}: {row.count}</p>
-        ))}
-      </section>
-      <section>
-        <h2 className="mb-2 font-medium">{t("reports.interns")}</h2>
-        {bundle.internEnds.map((row) => (
-          <p key={row.personId}>
-            {personDisplayName(row)} · {row.orgUnitName} · {row.internshipEndsOn}
-          </p>
-        ))}
-      </section>
-      <section>
-        <h2 className="mb-2 font-medium">{t("reports.attendance")}</h2>
-        {bundle.attendance.map((row) => (
-          <p key={row.eventName}>
-            {row.eventName}: {row.attended}/{row.registered}
-          </p>
-        ))}
-      </section>
-      <section>
-        <h2 className="mb-2 font-medium">{t("reports.overdue")}</h2>
-        {bundle.overdue.map((row) => (
-          <p key={row.id}>{row.title} · {row.dueOn}</p>
-        ))}
-      </section>
-      <section>
-        <h2 className="mb-2 font-medium">{t("reports.finance")}</h2>
-        <p>{t("finance.net")}: {formatVnd(bundle.finance.net)}</p>
-      </section>
-      <section>
-        <h2 className="mb-2 font-medium">{t("reports.tracks")}</h2>
-        {bundle.tracks.map((row) => (
-          <p key={row.name}>
-            {row.name}: {row.completed} {t("discipleship.completed")} / {row.active} {t("discipleship.active")}
-          </p>
-        ))}
-      </section>
     </div>
   );
 }

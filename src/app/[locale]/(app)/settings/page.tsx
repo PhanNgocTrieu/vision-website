@@ -53,6 +53,8 @@ export default async function SettingsPage() {
       <PageHeader
         title={t("access.title")}
         description={t("access.intro")}
+        guideHref="/help#settings"
+        guideLabel={t("help.open")}
         actions={<AccessBadge tier={tier} label={t(`access.tiers.${tier}`)} />}
       />
       <section className="space-y-3">

@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
+import { PageHeader } from "@/components/page-header";
 import { PermissionEmpty } from "@/components/permission-empty";
+import { SurfaceList, SurfaceRow } from "@/components/surface-list";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { isDatabaseConfigured } from "@/lib/db";
@@ -25,14 +27,18 @@ export default async function OrgPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">{t("org.title")}</h1>
-        {canWrite ? (
-          <Button asChild className="h-11">
-            <Link href="/org/new">{t("org.new")}</Link>
-          </Button>
-        ) : null}
-      </div>
+      <PageHeader
+        title={t("org.title")}
+        guideHref="/help#org"
+        guideLabel={t("help.open")}
+        actions={
+          canWrite ? (
+            <Button asChild>
+              <Link href="/org/new">{t("org.new")}</Link>
+            </Button>
+          ) : null
+        }
+      />
       {units.length === 0 ? (
         <EmptyState
           message={t("org.empty")}
@@ -40,20 +46,20 @@ export default async function OrgPage() {
           actionLabel={canWrite ? t("org.new") : undefined}
         />
       ) : (
-        <ul className="divide-y rounded-lg border">
+        <SurfaceList>
           {units.map((unit) => (
-            <li key={unit.id} className="flex items-center justify-between p-4">
-              <div>
-                <Link className="font-medium underline" href={`/org/${unit.id}`}>
+            <SurfaceRow key={unit.id}>
+              <div className="min-w-0">
+                <Link className="font-medium hover:text-primary" href={`/org/${unit.id}`}>
                   {unit.name}
                 </Link>
-                <p className="text-sm text-muted-foreground">
+                <p className="truncate text-sm text-muted-foreground">
                   {t(`orgTypes.${unit.type}`)} · {t("org.liveCount")}: {unit.liveCount}
                 </p>
               </div>
-            </li>
+            </SurfaceRow>
           ))}
-        </ul>
+        </SurfaceList>
       )}
     </div>
   );

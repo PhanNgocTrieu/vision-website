@@ -3,6 +3,7 @@
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
+import { FormActions, FormCard, FormRow } from "@/components/form-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,8 +14,8 @@ export const TrackForm = () => {
   const t = useTranslations();
   const router = useRouter();
   return (
-    <form
-      className="grid max-w-xl gap-3 rounded-lg border p-4"
+    <FormCard
+      title={t("discipleship.newTrack")}
       action={async (formData) => {
         const result = await createTrack({
           name: String(formData.get("name") ?? ""),
@@ -24,19 +25,18 @@ export const TrackForm = () => {
         router.push(`/discipleship/${result.id}`);
       }}
     >
-      <p className="font-medium">{t("discipleship.newTrack")}</p>
       <Label>
         {t("discipleship.name")}
-        <Input className="mt-1 h-11" name="name" required />
+        <Input name="name" required />
       </Label>
       <Label>
         {t("discipleship.description")}
-        <Textarea className="mt-1" name="description" />
+        <Textarea name="description" />
       </Label>
-      <Button type="submit" className="h-11 w-fit">
-        {t("people.save")}
-      </Button>
-    </form>
+      <FormActions>
+        <Button type="submit">{t("people.save")}</Button>
+      </FormActions>
+    </FormCard>
   );
 };
 
@@ -45,14 +45,14 @@ export const SessionForm = ({ trackId }: { trackId: string }) => {
   const router = useRouter();
   return (
     <form
-      className="flex gap-2"
+      className="flex min-w-0 gap-2"
       action={async (formData) => {
         await addSession(trackId, String(formData.get("title") ?? ""));
         router.refresh();
       }}
     >
-      <Input className="h-11" name="title" placeholder={t("discipleship.session")} />
-      <Button type="submit" className="h-11">
+      <Input name="title" placeholder={t("discipleship.session")} />
+      <Button type="submit" className="shrink-0">
         {t("people.save")}
       </Button>
     </form>
@@ -69,8 +69,8 @@ export const EnrollForm = ({
   const t = useTranslations();
   const router = useRouter();
   return (
-    <form
-      className="grid gap-3 rounded-lg border p-4"
+    <FormCard
+      title={t("discipleship.enroll")}
       action={async (formData) => {
         await enrollPerson({
           trackId,
@@ -81,18 +81,25 @@ export const EnrollForm = ({
         router.refresh();
       }}
     >
-      <p className="font-medium">{t("discipleship.enroll")}</p>
-      <select className="native-select" name="personId" required>
-        {people.map((person) => (
-          <option key={person.id} value={person.id}>
-            {person.label}
-          </option>
-        ))}
-      </select>
-      <Input className="h-11" type="date" name="startedOn" required />
-      <Button type="submit" className="h-11 w-fit">
-        {t("people.save")}
-      </Button>
-    </form>
+      <FormRow>
+        <Label>
+          {t("people.title")}
+          <select className="native-select" name="personId" required>
+            {people.map((person) => (
+              <option key={person.id} value={person.id}>
+                {person.label}
+              </option>
+            ))}
+          </select>
+        </Label>
+        <Label>
+          {t("people.startedOn")}
+          <Input type="date" name="startedOn" required />
+        </Label>
+      </FormRow>
+      <FormActions>
+        <Button type="submit">{t("people.save")}</Button>
+      </FormActions>
+    </FormCard>
   );
 };

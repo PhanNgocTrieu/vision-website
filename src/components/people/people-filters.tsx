@@ -24,7 +24,7 @@ export const PeopleFilters = async ({
   const t = await getTranslations();
 
   return (
-    <form className="grid min-w-0 gap-2 rounded-xl bg-card p-3 ring-1 ring-foreground/8 sm:grid-cols-2 lg:grid-cols-4" method="get">
+    <form className="grid min-w-0 gap-3 rounded-2xl bg-card/90 p-4 ring-1 ring-foreground/8 sm:grid-cols-2 lg:grid-cols-4" method="get">
       <Input
         className="h-11"
         name="q"

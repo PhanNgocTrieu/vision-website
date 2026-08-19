@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 
+import { FormActions, FormCard, FormField } from "@/components/form-layout";
 import { Button } from "@/components/ui/button";
 import { ROLE_CODES, roleNeedsOrgScope } from "@/server/access-policy";
 import { assignUserRole } from "@/server/settings/actions";
@@ -26,8 +27,8 @@ export const RoleAssignForm = ({
   );
 
   return (
-    <form
-      className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+    <FormCard
+      className="max-w-none"
       onSubmit={(event) => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
@@ -44,33 +45,43 @@ export const RoleAssignForm = ({
         });
       }}
     >
-      <select name="userId" required className="native-select min-w-0">
-        <option value="">{t("access.chooseUser")}</option>
-        {users.map((user) => (
-          <option key={user.id} value={user.id}>
-            {user.label}
-          </option>
-        ))}
-      </select>
-      <select name="roleCode" required className="native-select min-w-0">
-        <option value="">{t("access.chooseRole")}</option>
-        {roleCodes.map((code) => (
-          <option key={code} value={code}>
-            {t(`access.roles.${code}`)}
-          </option>
-        ))}
-      </select>
-      <select name="orgUnitId" className="native-select min-w-0">
-        <option value="">{t("access.orgOptional")}</option>
-        {units.map((unit) => (
-          <option key={unit.id} value={unit.id}>
-            {unit.name}
-          </option>
-        ))}
-      </select>
-      <Button type="submit" disabled={pending} className="min-w-0">
-        {t("access.assign")}
-      </Button>
-    </form>
+      <div className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <FormField label={t("access.chooseUser")}>
+          <select name="userId" required className="native-select min-w-0">
+            <option value="">{t("access.chooseUser")}</option>
+            {users.map((user) => (
+              <option key={user.id} value={user.id}>
+                {user.label}
+              </option>
+            ))}
+          </select>
+        </FormField>
+        <FormField label={t("access.chooseRole")}>
+          <select name="roleCode" required className="native-select min-w-0">
+            <option value="">{t("access.chooseRole")}</option>
+            {roleCodes.map((code) => (
+              <option key={code} value={code}>
+                {t(`access.roles.${code}`)}
+              </option>
+            ))}
+          </select>
+        </FormField>
+        <FormField label={t("access.orgOptional")}>
+          <select name="orgUnitId" className="native-select min-w-0">
+            <option value="">{t("access.orgOptional")}</option>
+            {units.map((unit) => (
+              <option key={unit.id} value={unit.id}>
+                {unit.name}
+              </option>
+            ))}
+          </select>
+        </FormField>
+        <FormActions>
+          <Button type="submit" disabled={pending} className="w-full xl:mt-6">
+            {t("access.assign")}
+          </Button>
+        </FormActions>
+      </div>
+    </FormCard>
   );
 };

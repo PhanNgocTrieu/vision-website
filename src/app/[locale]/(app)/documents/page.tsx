@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 
 import { DocumentUploadForm } from "@/components/documents/content-forms";
 import { EmptyState } from "@/components/empty-state";
+import { PageHeader } from "@/components/page-header";
 import { PermissionEmpty } from "@/components/permission-empty";
+import { SurfaceList, SurfaceRow } from "@/components/surface-list";
 import { isDatabaseConfigured } from "@/lib/db";
 import { listDocuments } from "@/server/documents/queries";
 import { listOrgUnits } from "@/server/org/queries";
@@ -27,29 +29,37 @@ export default async function DocumentsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{t("documents.title")}</h1>
+      <PageHeader
+        title={t("documents.title")}
+        guideHref="/help#documents"
+        guideLabel={t("help.open")}
+      />
       {canWrite ? (
         <DocumentUploadForm orgUnits={units.map((unit) => ({ id: unit.id, name: unit.name }))} />
       ) : null}
       {rows.length === 0 ? (
         <EmptyState message={t("documents.empty")} />
       ) : (
-        <div className="space-y-2">
+        <SurfaceList>
           {rows.map((row) => (
             <a
               key={row.id}
               href={row.blobUrl}
-              className="block rounded-lg border p-4"
+              className="block transition-colors hover:bg-muted/45"
               target="_blank"
               rel="noreferrer"
             >
-              <p className="font-medium">{row.title}</p>
-              <p className="text-sm text-muted-foreground">
-                {row.docType} · {t(`visibility.${row.visibility}`)}
-              </p>
+              <SurfaceRow>
+                <div className="min-w-0">
+                  <p className="truncate font-medium">{row.title}</p>
+                  <p className="truncate text-sm text-muted-foreground">
+                    {row.docType} · {t(`visibility.${row.visibility}`)}
+                  </p>
+                </div>
+              </SurfaceRow>
             </a>
           ))}
-        </div>
+        </SurfaceList>
       )}
     </div>
   );

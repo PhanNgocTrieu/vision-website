@@ -25,6 +25,8 @@
     "reports": "Reports",
     "audit": "Audit",
     "settings": "Access",
+    "guide": "How to visit",
+    "help": "How to use",
     "groups": {
       "overview": "Home",
       "community": "Community",
@@ -42,11 +44,26 @@
     "weekdayTimes": "Tuesday 19:30 (placeholder)",
     "ctaLogin": "Sign in",
     "ctaLearn": "News",
+    "ctaGuide": "How to use this site",
     "placeholderNote": "Service times will be updated by the communications team.",
     "visitEyebrow": "Visit",
     "visitTitle": "Come worship with us",
     "visitBody": "Everyone is welcome — members, guests, and anyone exploring faith.",
-    "footerNote": "Vision Church — worship, love, and serve."
+    "footerNote": "Vision Church — worship, love, and serve.",
+    "features": {
+      "worship": {
+        "title": "Worship",
+        "body": "Sunday gatherings are simple, warm, and open to every guest."
+      },
+      "community": {
+        "title": "Community",
+        "body": "Midweek groups help people belong, pray, and grow together."
+      },
+      "serve": {
+        "title": "Serve",
+        "body": "Staff and volunteers use one church workspace to serve with care."
+      }
+    }
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -57,12 +74,17 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
+  "theme": {
+    "toggle": "Toggle color mode",
+    "light": "Light mode",
+    "dark": "Dark mode"
+  },
   "dashboard": {
     "title": "Dashboard",
     "welcome": "Overview",
     "members": "Members",
     "seekers": "Seekers",
-    "interns": "Active interns",
+    "interns": "Interns",
     "events": "Events",
     "tasks": "Tasks",
     "emptyHint": "Counts come from live queries — 0 until records exist.",
@@ -382,6 +404,87 @@
       "dept_leader": "Dept leader",
       "member": "Member",
       "viewer": "Viewer"
+    }
+  },
+  "guide": {
+    "title": "How to use this website",
+    "intro": "A short walkthrough for guests, members, and anyone visiting Vision Church online.",
+    "welcome": {
+      "title": "Welcome page",
+      "body": "The home page shows who we are, service times, and ways to visit. Use News for updates and Sign in only if staff gave you an account."
+    },
+    "news": {
+      "title": "News",
+      "body": "Public announcements and files appear on the News page. Nothing here requires a login."
+    },
+    "signin": {
+      "title": "Sign in",
+      "body": "Public sign-up is closed. If you serve in a ministry, ask staff to invite your account, then return to Sign in."
+    },
+    "languages": {
+      "title": "Languages",
+      "body": "Switch VI, EN, or KO from the header. Names stay as entered; only the interface language changes."
+    }
+  },
+  "help": {
+    "title": "How to use church management",
+    "intro": "Each module below explains what it is for and what to do first. Open a section, then follow the page’s own buttons.",
+    "open": "How to use this page",
+    "dashboard": {
+      "title": "Dashboard",
+      "body": "Start here. Counts show members, seekers, interns, events, and tasks. Open My events and My tasks for what is assigned to you."
+    },
+    "people": {
+      "title": "People",
+      "body": "Search by name or phone, then filter by classification, status, or ministry. Add a person only if you have edit access. Your own record is usually read-only."
+    },
+    "org": {
+      "title": "Organization",
+      "body": "Departments, ministries, groups, classes, and mission teams live here. Open a unit to see the roster and intern dates."
+    },
+    "events": {
+      "title": "Events",
+      "body": "Use the month calendar to browse. Create an event, publish it, then take registrations and attendance from the event page."
+    },
+    "resources": {
+      "title": "Rooms / vehicles",
+      "body": "Rooms, vehicles, and equipment are booked from an event. If a slot overlaps, pick another time."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "body": "Filter All, Mine, or Overdue. Open a task to update status, checklist, and assignees."
+    },
+    "finance": {
+      "title": "Finance",
+      "body": "Record income and expenses with fund, method, and date. Export Excel or open the monthly report when you need totals."
+    },
+    "documents": {
+      "title": "Documents",
+      "body": "Upload files for public, members, or leaders. Public files can also appear on the News page."
+    },
+    "news": {
+      "title": "Announcements",
+      "body": "Post church news in Vietnamese, English, and Korean. Publish when the message is ready for the public site."
+    },
+    "discipleship": {
+      "title": "Discipleship",
+      "body": "Create a track, add sessions, then enroll people and mark progress from the track page."
+    },
+    "missions": {
+      "title": "Missions",
+      "body": "Open a campaign to add contacts and activities. Keep location and goal short so the list stays readable."
+    },
+    "reports": {
+      "title": "Reports",
+      "body": "Leadership summaries by status, department, attendance, overdue tasks, and finance. Print or export when needed."
+    },
+    "audit": {
+      "title": "Audit",
+      "body": "Read-only log of important changes. Use it to confirm who changed a record, not to edit data."
+    },
+    "settings": {
+      "title": "Access",
+      "body": "View your roles first. People with manage access can assign or remove roles. View, Edit, and Manage are permission levels, not job titles."
     }
   }
 }

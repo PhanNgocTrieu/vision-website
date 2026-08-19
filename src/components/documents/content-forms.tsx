@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
+import { FormActions, FormCard, FormCheck, FormRow } from "@/components/form-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,27 +18,28 @@ export const DocumentUploadForm = ({
   const t = useTranslations();
 
   return (
-    <form className="grid max-w-xl gap-3 rounded-lg border p-4" action={uploadDocument}>
-      <p className="font-medium">{t("documents.upload")}</p>
+    <FormCard title={t("documents.upload")} action={uploadDocument}>
       <Label>
         {t("documents.title")}
-        <Input className="mt-1 h-11" name="title" required />
+        <Input name="title" required />
       </Label>
-      <Label>
-        {t("documents.type")}
-        <Input className="mt-1 h-11" name="docType" required />
-      </Label>
-      <Label>
-        {t("documents.visibility")}
-        <select className="mt-1 native-select" name="visibility">
-          <option value="public">{t("visibility.public")}</option>
-          <option value="members">{t("visibility.members")}</option>
-          <option value="leaders">{t("visibility.leaders")}</option>
-        </select>
-      </Label>
+      <FormRow>
+        <Label>
+          {t("documents.type")}
+          <Input name="docType" required />
+        </Label>
+        <Label>
+          {t("documents.visibility")}
+          <select className="native-select" name="visibility">
+            <option value="public">{t("visibility.public")}</option>
+            <option value="members">{t("visibility.members")}</option>
+            <option value="leaders">{t("visibility.leaders")}</option>
+          </select>
+        </Label>
+      </FormRow>
       <Label>
         {t("org.title")}
-        <select className="mt-1 native-select" name="orgUnitId">
+        <select className="native-select" name="orgUnitId">
           <option value="">{t("org.none")}</option>
           {orgUnits.map((unit) => (
             <option key={unit.id} value={unit.id}>
@@ -46,11 +48,11 @@ export const DocumentUploadForm = ({
           ))}
         </select>
       </Label>
-      <Input className="h-11" type="file" name="file" required />
-      <Button type="submit" className="h-11 w-fit">
-        {t("people.save")}
-      </Button>
-    </form>
+      <Input type="file" name="file" required />
+      <FormActions>
+        <Button type="submit">{t("people.save")}</Button>
+      </FormActions>
+    </FormCard>
   );
 };
 
@@ -62,8 +64,8 @@ export const AnnouncementForm = ({
   const t = useTranslations();
 
   return (
-    <form
-      className="grid max-w-xl gap-3 rounded-lg border p-4"
+    <FormCard
+      title={t("news.new")}
       action={async (formData) => {
         await createAnnouncement({
           title: String(formData.get("title") ?? ""),
@@ -78,35 +80,36 @@ export const AnnouncementForm = ({
         });
       }}
     >
-      <p className="font-medium">{t("news.new")}</p>
       <Label>
         {t("news.title")}
-        <Input className="mt-1 h-11" name="title" required />
+        <Input name="title" required />
       </Label>
       <Label>
         {t("news.body")}
-        <Textarea className="mt-1" name="body" required />
+        <Textarea name="body" required />
       </Label>
-      <Label>
-        {t("news.titleEn")}
-        <Input className="mt-1 h-11" name="titleEn" />
-      </Label>
+      <FormRow>
+        <Label>
+          {t("news.titleEn")}
+          <Input name="titleEn" />
+        </Label>
+        <Label>
+          {t("news.titleKo")}
+          <Input name="titleKo" />
+        </Label>
+      </FormRow>
       <Label>
         {t("news.bodyEn")}
-        <Textarea className="mt-1" name="bodyEn" />
-      </Label>
-      <Label>
-        {t("news.titleKo")}
-        <Input className="mt-1 h-11" name="titleKo" />
+        <Textarea name="bodyEn" />
       </Label>
       <Label>
         {t("news.bodyKo")}
-        <Textarea className="mt-1" name="bodyKo" />
+        <Textarea name="bodyKo" />
       </Label>
       <input type="hidden" name="locale" value="vi" />
       <Label>
         {t("org.title")}
-        <select className="mt-1 native-select" name="orgUnitId">
+        <select className="native-select" name="orgUnitId">
           <option value="">{t("org.none")}</option>
           {orgUnits.map((unit) => (
             <option key={unit.id} value={unit.id}>
@@ -115,13 +118,12 @@ export const AnnouncementForm = ({
           ))}
         </select>
       </Label>
-      <Label className="flex items-center gap-2">
-        <input type="checkbox" name="publish" defaultChecked />
+      <FormCheck name="publish" defaultChecked>
         {t("news.publish")}
-      </Label>
-      <Button type="submit" className="h-11 w-fit">
-        {t("people.save")}
-      </Button>
-    </form>
+      </FormCheck>
+      <FormActions>
+        <Button type="submit">{t("people.save")}</Button>
+      </FormActions>
+    </FormCard>
   );
 };

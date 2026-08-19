@@ -54,6 +54,8 @@ export default async function PeoplePage({
     <div className="space-y-6">
       <PageHeader
         title={t("people.title")}
+        guideHref="/help#people"
+        guideLabel={t("help.open")}
         actions={
           canWrite ? (
             <Button asChild>

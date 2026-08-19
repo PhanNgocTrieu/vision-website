@@ -20,6 +20,7 @@ const isProtectedRoute = createRouteMatcher([
   "/reports(.*)",
   "/audit(.*)",
   "/settings(.*)",
+  "/help(.*)",
   "/:locale/dashboard(.*)",
   "/:locale/people(.*)",
   "/:locale/org(.*)",
@@ -34,6 +35,7 @@ const isProtectedRoute = createRouteMatcher([
   "/:locale/reports(.*)",
   "/:locale/audit(.*)",
   "/:locale/settings(.*)",
+  "/:locale/help(.*)",
 ]);
 
 const handler = clerkMiddleware(async (auth, req) => {

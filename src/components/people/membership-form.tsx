@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 
+import { FormActions, FormCard, FormRow } from "@/components/form-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,8 +23,8 @@ export const MembershipForm = ({
   const router = useRouter();
 
   return (
-    <form
-      className="grid gap-3 rounded-lg border p-4"
+    <FormCard
+      title={t("people.addMembership")}
       action={async (formData) => {
         await addOrgMembership({
           personId,
@@ -37,10 +38,9 @@ export const MembershipForm = ({
         router.refresh();
       }}
     >
-      <p className="font-medium">{t("people.addMembership")}</p>
       <Label>
         {t("people.orgUnit")}
-        <select className="mt-1 native-select" name="orgUnitId" required>
+        <select className="native-select" name="orgUnitId" required>
           {orgUnits.map((unit) => (
             <option key={unit.id} value={unit.id}>
               {unit.name}
@@ -48,10 +48,10 @@ export const MembershipForm = ({
           ))}
         </select>
       </Label>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <FormRow>
         <Label>
           {t("people.orgRole")}
-          <select className="mt-1 native-select" name="orgRole">
+          <select className="native-select" name="orgRole">
             <option value="member">{t("orgRoles.member")}</option>
             <option value="leader">{t("orgRoles.leader")}</option>
             <option value="intern">{t("orgRoles.intern")}</option>
@@ -60,31 +60,31 @@ export const MembershipForm = ({
         </Label>
         <Label>
           {t("people.membershipStatus")}
-          <select className="mt-1 native-select" name="status">
+          <select className="native-select" name="status">
             <option value="active">{t("membershipStatuses.active")}</option>
             <option value="intern">{t("membershipStatuses.intern")}</option>
             <option value="paused">{t("membershipStatuses.paused")}</option>
           </select>
         </Label>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      </FormRow>
+      <FormRow>
         <Label>
           {t("people.startedOn")}
-          <Input className="mt-1 h-11" type="date" name="startedOn" required />
+          <Input type="date" name="startedOn" required />
         </Label>
         <Label>
           {t("people.internshipEndsOn")}
-          <Input className="mt-1 h-11" type="date" name="internshipEndsOn" />
+          <Input type="date" name="internshipEndsOn" />
         </Label>
-      </div>
+      </FormRow>
       <Label>
         {t("people.progress")}
-        <Input className="mt-1 h-11" type="number" min={0} max={100} name="progressPercent" />
+        <Input type="number" min={0} max={100} name="progressPercent" />
       </Label>
-      <Button type="submit" className="h-11 w-fit">
-        {t("people.save")}
-      </Button>
-    </form>
+      <FormActions>
+        <Button type="submit">{t("people.save")}</Button>
+      </FormActions>
+    </FormCard>
   );
 };
 
@@ -102,7 +102,6 @@ export const EndMembershipButton = ({
     <Button
       type="button"
       variant="outline"
-      className="h-11"
       onClick={async () => {
         await endOrgMembership(membershipId, personId);
         router.refresh();

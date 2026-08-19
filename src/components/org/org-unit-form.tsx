@@ -3,12 +3,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
+import type { z } from "zod";
 
+import { FormActions, FormCard, FormField, FormRow } from "@/components/form-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { orgUnitFormSchema } from "@/server/validation";
-import type { z } from "zod";
 
 const types = ["department", "ministry", "group", "class", "mission_team"] as const;
 type OrgFormValues = z.infer<typeof orgUnitFormSchema>;
@@ -38,30 +38,25 @@ export const OrgUnitForm = ({
   });
 
   return (
-    <form
-      className="grid max-w-xl gap-4"
-      onSubmit={form.handleSubmit(async (values) => onSubmit(values))}
-    >
-      <div className="grid gap-2">
-        <Label>{t("org.name")}</Label>
-        <Input className="h-11" {...form.register("name")} />
-      </div>
-      <div className="grid gap-2">
-        <Label>{t("org.slug")}</Label>
-        <Input className="h-11" {...form.register("slug")} />
-      </div>
-      <div className="grid gap-2">
-        <Label>{t("org.type")}</Label>
-        <select className="native-select" {...form.register("type")}>
-          {types.map((type) => (
-            <option key={type} value={type}>
-              {t(`orgTypes.${type}`)}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="grid gap-2">
-        <Label>{t("org.parent")}</Label>
+    <FormCard onSubmit={form.handleSubmit(async (values) => onSubmit(values))}>
+      <FormField label={t("org.name")}>
+        <Input {...form.register("name")} />
+      </FormField>
+      <FormRow>
+        <FormField label={t("org.slug")}>
+          <Input {...form.register("slug")} />
+        </FormField>
+        <FormField label={t("org.type")}>
+          <select className="native-select" {...form.register("type")}>
+            {types.map((type) => (
+              <option key={type} value={type}>
+                {t(`orgTypes.${type}`)}
+              </option>
+            ))}
+          </select>
+        </FormField>
+      </FormRow>
+      <FormField label={t("org.parent")}>
         <select className="native-select" {...form.register("parentId")}>
           <option value="">{t("org.none")}</option>
           {parents.map((parent) => (
@@ -70,18 +65,20 @@ export const OrgUnitForm = ({
             </option>
           ))}
         </select>
-      </div>
-      <div className="grid gap-2">
-        <Label>{t("org.schedule")}</Label>
-        <Input className="h-11" {...form.register("meetingSchedule")} />
-      </div>
-      <div className="grid gap-2">
-        <Label>{t("org.location")}</Label>
-        <Input className="h-11" {...form.register("location")} />
-      </div>
-      <Button type="submit" className="h-11 w-fit" disabled={form.formState.isSubmitting}>
-        {t("people.save")}
-      </Button>
-    </form>
+      </FormField>
+      <FormRow>
+        <FormField label={t("org.schedule")}>
+          <Input {...form.register("meetingSchedule")} />
+        </FormField>
+        <FormField label={t("org.location")}>
+          <Input {...form.register("location")} />
+        </FormField>
+      </FormRow>
+      <FormActions>
+        <Button type="submit" disabled={form.formState.isSubmitting}>
+          {t("people.save")}
+        </Button>
+      </FormActions>
+    </FormCard>
   );
 };

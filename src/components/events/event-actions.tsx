@@ -4,7 +4,9 @@ import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { FormActions, FormCard, FormField, FormRow } from "@/components/form-layout";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { createBooking, registerForEvent, setRegistrationStatus } from "@/server/events/actions";
 
 export const RegisterButton = ({
@@ -78,8 +80,8 @@ export const BookingForm = ({
   const [conflict, setConflict] = useState(false);
 
   return (
-    <form
-      className="grid gap-3 rounded-lg border p-4"
+    <FormCard
+      title={t("events.bookResource")}
       action={async (formData) => {
         const result = await createBooking({
           eventId,
@@ -93,20 +95,27 @@ export const BookingForm = ({
         }
       }}
     >
-      <p className="font-medium">{t("events.bookResource")}</p>
-      <select className="native-select" name="resourceId" required>
-        {resources.map((resource) => (
-          <option key={resource.id} value={resource.id}>
-            {resource.name}
-          </option>
-        ))}
-      </select>
-      <input className="native-select" type="datetime-local" name="startsAt" defaultValue={defaultStart} />
-      <input className="native-select" type="datetime-local" name="endsAt" defaultValue={defaultEnd} />
+      <FormField label={t("resources.name")}>
+        <select className="native-select" name="resourceId" required>
+          {resources.map((resource) => (
+            <option key={resource.id} value={resource.id}>
+              {resource.name}
+            </option>
+          ))}
+        </select>
+      </FormField>
+      <FormRow>
+        <FormField label={t("events.startsAt")}>
+          <Input type="datetime-local" name="startsAt" defaultValue={defaultStart} />
+        </FormField>
+        <FormField label={t("events.endsAt")}>
+          <Input type="datetime-local" name="endsAt" defaultValue={defaultEnd} />
+        </FormField>
+      </FormRow>
       {conflict ? <p className="text-sm text-destructive">{t("events.bookingConflict")}</p> : null}
-      <Button type="submit" className="h-11 w-fit">
-        {t("people.save")}
-      </Button>
-    </form>
+      <FormActions>
+        <Button type="submit">{t("people.save")}</Button>
+      </FormActions>
+    </FormCard>
   );
 };

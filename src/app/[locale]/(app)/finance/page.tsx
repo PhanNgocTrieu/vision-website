@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/empty-state";
 import { ExcelDownloadButton } from "@/components/excel-download-button";
 import { DeleteTransactionButton } from "@/components/finance/delete-transaction-button";
+import { PageHeader } from "@/components/page-header";
 import { PermissionEmpty } from "@/components/permission-empty";
 import { Button } from "@/components/ui/button";
 import {
@@ -45,24 +46,28 @@ export default async function FinancePage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">{t("finance.title")}</h1>
-        <div className="flex flex-wrap gap-2">
-          <ExcelDownloadButton
-            label={t("finance.excel")}
-            filename="finance.xlsx"
-            load={() => downloadFinanceExcel(filters.from, filters.to)}
-          />
-          <Button asChild variant="outline" className="h-11">
-            <Link href="/finance/reports">{t("finance.reports")}</Link>
-          </Button>
-          {canWrite ? (
-            <Button asChild className="h-11">
-              <Link href="/finance/new">{t("finance.new")}</Link>
+      <PageHeader
+        title={t("finance.title")}
+        guideHref="/help#finance"
+        guideLabel={t("help.open")}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <ExcelDownloadButton
+              label={t("finance.excel")}
+              filename="finance.xlsx"
+              load={() => downloadFinanceExcel(filters.from, filters.to)}
+            />
+            <Button asChild variant="outline">
+              <Link href="/finance/reports">{t("finance.reports")}</Link>
             </Button>
-          ) : null}
-        </div>
-      </div>
+            {canWrite ? (
+              <Button asChild>
+                <Link href="/finance/new">{t("finance.new")}</Link>
+              </Button>
+            ) : null}
+          </div>
+        }
+      />
       <p className="text-muted-foreground">
         {t("finance.in")}: {formatVnd(totals.income)} · {t("finance.out")}: {formatVnd(totals.expense)} · {t("finance.net")}: {formatVnd(totals.net)}
       </p>

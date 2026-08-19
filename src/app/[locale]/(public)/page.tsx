@@ -1,21 +1,27 @@
 import { getTranslations } from "next-intl/server";
 
+import { ContentSlider } from "@/components/content-slider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 
 export default async function HomePage() {
   const t = await getTranslations();
+  const slides = [
+    { title: t("public.serviceTimes"), body: `${t("public.sunday")}: ${t("public.sundayTimes")}` },
+    { title: t("public.visitTitle"), body: t("public.visitBody") },
+    { title: t("guide.title"), body: t("guide.intro") },
+  ];
 
   return (
     <div>
-      <section className="border-b border-border/70">
-        <div className="mx-auto grid min-w-0 max-w-5xl gap-10 px-4 py-12 md:grid-cols-[1.15fr_0.85fr] md:items-center md:py-20">
+      <section className="border-b border-border/60">
+        <div className="mx-auto grid min-w-0 max-w-5xl gap-10 px-4 py-14 md:grid-cols-[1.15fr_0.85fr] md:items-center md:py-24">
           <div className="min-w-0 space-y-5">
-            <p className="text-xs font-medium tracking-[0.22em] text-primary uppercase">
+            <p className="text-xs font-medium tracking-[0.22em] whitespace-nowrap text-primary uppercase">
               {t("brand.short")}
             </p>
-            <h1 className="text-3xl font-semibold tracking-tight text-pretty md:text-5xl">
+            <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance md:text-5xl">
               {t("public.heroTitle")}
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground md:text-lg">
@@ -28,38 +34,29 @@ export default async function HomePage() {
               <Button asChild size="lg" variant="outline">
                 <Link href="/news">{t("public.ctaLearn")}</Link>
               </Button>
+              <Button asChild size="lg" variant="ghost">
+                <Link href="/guide">{t("public.ctaGuide")}</Link>
+              </Button>
             </div>
           </div>
-          <Card className="border-none bg-card/90 ring-1 ring-foreground/8">
-            <CardHeader className="border-b border-gold/30">
-              <CardTitle className="text-lg">{t("public.serviceTimes")}</CardTitle>
+          <ContentSlider slides={slides} />
+        </div>
+      </section>
+      <section className="mx-auto grid max-w-5xl gap-4 px-4 py-14 md:grid-cols-3">
+        {(["worship", "community", "serve"] as const).map((key) => (
+          <Card key={key} className="border-none">
+            <CardHeader>
+              <CardTitle className="font-heading text-lg text-balance">
+                {t(`public.features.${key}.title`)}
+              </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-5 pt-2">
-              <div>
-                <p className="text-sm font-medium">{t("public.sunday")}</p>
-                <p className="text-2xl font-semibold tracking-tight">
-                  {t("public.sundayTimes")}
-                </p>
-              </div>
-              <div>
-                <p className="text-sm font-medium">{t("public.weekday")}</p>
-                <p className="text-muted-foreground">{t("public.weekdayTimes")}</p>
-              </div>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {t("public.placeholderNote")}
+            <CardContent>
+              <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
+                {t(`public.features.${key}.body`)}
               </p>
             </CardContent>
           </Card>
-        </div>
-      </section>
-      <section className="mx-auto max-w-5xl px-4 py-14">
-        <p className="text-xs font-medium tracking-[0.22em] text-primary uppercase">
-          {t("public.visitEyebrow")}
-        </p>
-        <h2 className="mt-3 max-w-2xl text-3xl font-semibold text-balance">
-          {t("public.visitTitle")}
-        </h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">{t("public.visitBody")}</p>
+        ))}
       </section>
     </div>
   );
